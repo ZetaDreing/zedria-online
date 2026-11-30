@@ -1,0 +1,347 @@
+/* Zedria Online: base de la página (colores, letra, piezas comunes de ui.tsx
+   y los botones de iniciar sesión). El juego trae su propio estilo en game/. */
+
+@font-face {
+  font-family: "Lilita One";
+  src: url("./fonts/LilitaOne-Regular.woff2") format("woff2");
+  font-display: swap;
+}
+/* (origen: estilos del álbum)
+   Fondo claro lavanda, superficies blancas suaves con relieve, píldoras,
+   barra de pestañas abajo (en escritorio a la izquierda). Las cartas son
+   lo único con color fuerte. La arena es un tablero circular: arco rojo
+   del rival arriba y azul tuyo abajo. */
+
+:root {
+  --bg: #eceff8;
+  --bg-2: #e2e7f4;
+  --surface: #f7f8fc;
+  --white: #ffffff;
+  --ink: #3a4054;
+  --ink-2: #6b7389;
+  --ink-3: #9aa1b5;
+  --line: rgba(70, 82, 120, 0.1);
+  --cyan: #46d6e4;
+  --cyan-2: #23b8d0;
+  --blue: #3c8cff;
+  --red: #ff6a5c;
+  --gold: #f5b83d;
+  --twitch: #9146ff;
+  --kick: #31c43c;
+  --shadow: 0 8px 22px rgba(78, 92, 140, 0.14), 0 1px 2px rgba(78, 92, 140, 0.08);
+  --shadow-sm: 0 3px 10px rgba(78, 92, 140, 0.12);
+  --inset: inset 0 2px 5px rgba(78, 92, 140, 0.12), inset 0 -1px 0 rgba(255, 255, 255, 0.9);
+  --display: "Lilita One", "Inter", system-ui, sans-serif;
+  --tab-h: 74px;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(170deg, #e4e7f6 0%, #eef0f8 34%, #e8edf7 100%) fixed;
+}
+
+/* Franja diagonal clara de fondo */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(160deg, transparent 0 22%, rgba(255, 255, 255, 0.55) 22% 46%, transparent 46%);
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  background: none;
+  padding: 0;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+kbd {
+  font-family: var(--display);
+  font-size: 0.95em;
+  padding: 0.08em 0.5em;
+  color: #fff;
+  background: var(--ink);
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+}
+
+.al-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+
+/* ════════════════════ Piezas (ui.tsx) ════════════════════ */
+
+.ui-ico {
+  flex: none;
+}
+
+.ui-avatar {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: hsl(var(--h) 70% 72%);
+  box-shadow: 0 0 0 3px #fff, var(--shadow-sm);
+}
+
+.ui-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ui-avatar--art {
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--c) 55%, #fff), var(--c));
+}
+
+.ui-avatar--initial {
+  background: linear-gradient(140deg, hsl(var(--h) 85% 76%), hsl(calc(var(--h) + 40) 70% 58%));
+}
+
+.ui-avatar--initial span {
+  font-family: var(--display);
+  color: #fff;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.15);
+}
+
+.ui-ring {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: var(--shadow), inset 0 0 0 1px #fff;
+}
+
+.ui-ring > svg {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+
+.ui-ring__track {
+  fill: none;
+  stroke: #e5e9f3;
+  stroke-width: 6;
+}
+
+.ui-ring__fill {
+  fill: none;
+  stroke: var(--cyan);
+  stroke-width: 6;
+  stroke-linecap: butt;
+  transition: stroke-dasharray 0.8s;
+}
+
+.ui-ring__inner {
+  position: relative;
+  display: flex;
+}
+
+.ui-ring__inner .ui-avatar {
+  box-shadow: 0 0 0 4px #fff;
+}
+
+.ui-medal {
+  display: block;
+  filter: drop-shadow(0 6px 10px rgba(78, 92, 140, 0.22));
+}
+
+.ui-medal.is-locked {
+  opacity: 0.55;
+  filter: grayscale(1);
+}
+
+.ui-medal__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.ui-medal__num {
+  font-family: var(--display);
+  font-size: 15px;
+  fill: #fff;
+}
+
+/* ── Capas y hojas ── */
+
+.ui-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  outline: none;
+}
+
+.ui-scrim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  background: rgba(58, 64, 84, 0.32);
+  backdrop-filter: blur(3px);
+  animation: fade 0.2s;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.ui-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 88dvh;
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+  max-width: 620px;
+  padding: 8px 0 calc(16px + env(safe-area-inset-bottom));
+  background: var(--surface);
+  border-radius: 28px 28px 0 0;
+  box-shadow: 0 -10px 40px rgba(58, 64, 84, 0.2);
+  animation: sheet-up 0.32s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+.ui-sheet__grip {
+  display: block;
+  width: 44px;
+  height: 5px;
+  margin: 2px auto 8px;
+  border-radius: 99px;
+  background: #d5dae6;
+}
+
+.ui-sheet__title {
+  margin: 4px 20px 12px;
+  font-size: 20px;
+  text-align: center;
+}
+
+.ui-sheet__body {
+  overflow-y: auto;
+  padding: 0 20px 8px;
+}
+
+.ui-close-fab {
+  position: fixed;
+  z-index: 5;
+  left: 50%;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: 62px;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-2);
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 50%;
+  box-shadow: var(--shadow);
+}
+
+
+/* ════════════════════ Iniciar sesión y búsqueda ════════════════════ */
+
+.lg {
+  display: grid;
+  gap: 10px;
+}
+
+.lg-btn {
+  min-height: 50px;
+  padding: 12px 20px;
+  color: #fff;
+  font-weight: 800;
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+}
+
+.lg-btn--twitch {
+  background: var(--twitch);
+}
+
+.lg-btn--kick {
+  color: #0b1a0c;
+  background: var(--kick);
+}
+
+
+/* ════════════════════ Zedria: avisos y carga ════════════════════ */
+
+.zo-toast {
+  position: fixed;
+  z-index: 200;
+  left: 50%;
+  top: 14px;
+  transform: translateX(-50%);
+  max-width: min(92vw, 520px);
+  padding: 10px 16px;
+  color: #fff;
+  font-weight: 600;
+  background: #7a2a2a;
+  border: 2px solid #2a0e12;
+}
+
+.zo-loading {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  color: #e8dcc0;
+  font-weight: 800;
+  background: #1b1622;
+}

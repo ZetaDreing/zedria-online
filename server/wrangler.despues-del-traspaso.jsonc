@@ -1,0 +1,18 @@
+// Copia este archivo encima de wrangler.jsonc en el PASO 4 del traspaso
+// (cuando el Worker viejo ya entregó el mundo). Ver ../TRASPASO.md.
+{
+  "name": "zedria-online",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-06-01",
+  "keep_vars": true,
+  "vars": {
+    "ALLOWED_ORIGIN": "https://zetadreing.github.io",
+    "TWITCH_CLIENT_ID": "q7npvce231nsta9pcm0eeql9zh0oui"
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "HOTEL", "class_name": "Hotel" }]
+  },
+  "exports": {
+    "Hotel": { "type": "durable-object", "storage": "sqlite" }
+  }
+}

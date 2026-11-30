@@ -1,0 +1,2790 @@
+/* ════════════════════ Zedria Online · interfaz de juego (estilo MMO) ════════════════════
+   El juego ocupa toda la pantalla; encima van el marco del jugador, el minimapa,
+   las misiones y el chat; abajo, una barra de madera con el chat, la barra de
+   acciones y el menú. Va después de club-theme.css y lo pisa. */
+
+body.club-mode .club.is-game {
+  max-width: none;
+  height: 100dvh;
+  padding: 0;
+  gap: 0;
+}
+body.club-mode .club.is-game > .club-bar {
+  display: none;
+}
+body.club-mode .club.is-game .ht {
+  gap: 0;
+  --hud-bar: 66px;
+}
+body.club-mode .club.is-game .ht-room {
+  border: 0;
+  border-radius: 0;
+  box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.55);
+}
+body.ht-fullwin .club.is-game .ht {
+  padding: 0;
+}
+
+/* ═════ piezas comunes ═════ */
+body.club-mode .hud-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #120c07;
+  border-radius: 9px;
+  background: #b8402f;
+  color: #fff1d6;
+  font-family: var(--display);
+  font-size: 11px;
+  font-style: normal;
+  line-height: 1;
+  box-sizing: border-box;
+}
+/* Marco oscuro con filo dorado (como las ventanitas de un MMO) */
+body.club-mode .hud-me,
+body.club-mode .hud-qt,
+body.club-mode .hud-tools,
+body.club-mode .hud-tr .wd-mini {
+  border: 2px solid #120c07;
+  background: linear-gradient(180deg, rgba(58, 38, 24, 0.9), rgba(30, 20, 12, 0.9));
+  box-shadow: inset 0 0 0 1px #c9a874, inset 0 0 0 3px rgba(18, 12, 7, 0.9), 0 4px 0 rgba(0, 0, 0, 0.35);
+  color: #f1e3c2;
+}
+
+/* ═════ marco del jugador (arriba a la izquierda) ═════ */
+body.club-mode .hud-me {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 9;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(360px, calc(100% - 220px));
+  padding: 6px 10px 6px 6px;
+}
+body.club-mode .hud-me__face {
+  position: relative;
+  flex: none;
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  border: 2px solid #120c07;
+  background: radial-gradient(circle at 50% 35%, #5a7a8a, #24323a);
+  box-shadow: inset 0 0 0 2px #d9a23a, 0 2px 0 rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+  cursor: pointer;
+}
+body.club-mode .hud-me__face canvas {
+  /* (los canvas dentro del cuarto van «absolute» a todo lo ancho: este no) */
+  position: static !important;
+  inset: auto !important;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  image-rendering: pixelated;
+  /* la carita completa (antes con zoom 1.35 y bajada se cortaba de los ojos para abajo) */
+  transform: scale(1.08) translateY(-3%);
+}
+body.club-mode .hud-me__info {
+  min-width: 0;
+  display: grid;
+  gap: 1px;
+  line-height: 1.15;
+}
+body.club-mode .hud-me__name {
+  font-family: var(--display);
+  font-size: 17px;
+  font-weight: 400;
+  color: #fff1d6;
+  text-shadow: 0 2px 0 #120c07;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body.club-mode .hud-me__coins {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 800;
+  font-size: 14px;
+  color: #ffd76a;
+  text-shadow: 0 1px 0 #120c07;
+}
+body.club-mode .hud-me__coins i {
+  font-style: normal;
+}
+body.club-mode .hud-me__coins small {
+  color: #c9ab78;
+  font-weight: 600;
+  font-size: 11px;
+}
+body.club-mode .hud-me__coins em {
+  margin-left: 4px;
+  padding: 0 5px;
+  border-radius: 3px;
+  background: #b8402f;
+  color: #fff1d6;
+  font-size: 10px;
+  font-style: normal;
+}
+body.club-mode .hud-me__place {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 6px;
+  font-size: 11px;
+  color: #c9ab78;
+}
+body.club-mode .hud-me__place b {
+  color: #e8d2a2;
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 200px;
+}
+body.club-mode .hud-me__daily,
+body.club-mode .hud-me__like {
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 6px;
+  border: 2px solid #120c07;
+  background: linear-gradient(180deg, #e9c25a, #b07c22);
+  color: #3a2414;
+  font-weight: 800;
+  font-size: 18px;
+  line-height: 1;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), 0 2px 0 rgba(0, 0, 0, 0.4);
+  animation: hud-pulse 1.6s ease-in-out infinite;
+}
+body.club-mode .hud-me__daily small {
+  font-size: 10px;
+}
+body.club-mode .hud-me__like {
+  font-size: 13px;
+  animation: none;
+  background: linear-gradient(180deg, #e6d1a6, #c9ab78);
+}
+body.club-mode .hud-me__like.is-on {
+  color: #b8402f;
+}
+@keyframes hud-pulse {
+  50% {
+    filter: brightness(1.18);
+    transform: translateY(-1px);
+  }
+}
+/* En la mina, su panel va debajo del marco del jugador */
+body.club-mode .club.is-game .ht-room .mn-hud {
+  top: 110px;
+}
+
+/* ═════ arriba a la derecha: botones, minimapa y misiones ═════ */
+body.club-mode .hud-tr {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 9;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  max-height: calc(100% - 16px);
+  pointer-events: none;
+}
+body.club-mode .hud-tr > * {
+  pointer-events: auto;
+}
+body.club-mode .hud-tools {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+}
+body.club-mode .hud-tool {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 2px solid #120c07;
+  background: var(--tx-grain), #e6d1a6;
+  color: #3a2414;
+  font-size: 17px;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), inset 0 -3px 0 rgba(90, 60, 30, 0.25);
+  cursor: pointer;
+}
+body.club-mode .hud-tool:hover {
+  filter: brightness(1.08);
+}
+body.club-mode .hud-tool.is-on {
+  background: var(--tx-grain), #d9a23a;
+}
+body.club-mode .hud-tr .wd-mini {
+  position: static;
+  width: 196px;
+  padding: 3px;
+}
+body.club-mode .hud-qt {
+  width: 236px;
+  padding: 4px 6px 6px;
+  overflow-y: auto;
+  max-height: 46vh;
+}
+body.club-mode .hud-qt__head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+body.club-mode .hud-qt__title {
+  position: relative;
+  flex: 1;
+  padding: 3px 2px;
+  border: 0;
+  background: none;
+  color: #ffd76a;
+  font-family: var(--display);
+  font-size: 15px;
+  text-align: left;
+  text-shadow: 0 2px 0 #120c07;
+  cursor: pointer;
+}
+body.club-mode .hud-qt__title .hud-badge {
+  position: static;
+  display: inline-grid;
+  margin-left: 4px;
+}
+body.club-mode .hud-qt__fold {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 2px solid #120c07;
+  background: #c9a874;
+  color: #3a2414;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+}
+body.club-mode .hud-qt__q {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  margin-top: 5px;
+  padding: 4px 6px 5px;
+  border: 0;
+  border-left: 3px solid #c9a874;
+  background: rgba(255, 240, 200, 0.06);
+  color: #f1e3c2;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+body.club-mode .hud-qt__q b {
+  font-size: 12px;
+  color: #fff1d6;
+}
+body.club-mode .hud-qt__q b i {
+  font-style: normal;
+}
+body.club-mode .hud-qt__q small {
+  font-size: 11px;
+  color: #c9ab78;
+  line-height: 1.2;
+}
+body.club-mode .hud-qt__q.is-done {
+  border-left-color: #8ad04a;
+}
+body.club-mode .hud-qt__q.is-done small {
+  color: #b8f08a;
+}
+body.club-mode .hud-qt__q.is-claimed {
+  opacity: 0.5;
+}
+body.club-mode .hud-qt__bar {
+  position: relative;
+  height: 10px;
+  border: 1px solid #120c07;
+  background: #2a1a10;
+}
+body.club-mode .hud-qt__bar i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: linear-gradient(180deg, #e9c25a, #a8741a);
+}
+body.club-mode .hud-qt__bar em {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 9px;
+  font-style: normal;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 1px 0 #000;
+  line-height: 1;
+}
+/* Lo que antes iba arriba a la derecha y ahora chocaría */
+body.club-mode .club.is-game .vc-dock {
+  top: 8px;
+  /* en teléfono la regla de hotel.css lo pega abajo: con arriba Y abajo se estiraba a toda la pantalla */
+  bottom: auto;
+  right: auto;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 40%;
+}
+@media (max-width: 640px) {
+  body.club-mode .club.is-game .vc-dock {
+    max-width: calc(100% - 140px);
+    padding: 4px;
+  }
+  body.club-mode .club.is-game .vc-dock .ky-btn {
+    padding: 4px 8px;
+    font-size: 11.5px;
+  }
+}
+body.club-mode .club.is-game .mn-pz {
+  top: 54px;
+}
+
+/* ═════ chat flotante (abajo a la izquierda) ═════ */
+body.club-mode .hud-feed {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  z-index: 7;
+  display: grid;
+  gap: 2px;
+  max-width: min(420px, 60%);
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 3px;
+  background: linear-gradient(90deg, rgba(18, 12, 7, 0.55), rgba(18, 12, 7, 0));
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+body.club-mode .hud-feed p {
+  margin: 0;
+  text-shadow: 0 1px 0 #000, 0 0 3px #000;
+  overflow-wrap: anywhere;
+}
+body.club-mode .hud-feed b {
+  color: #ffd76a;
+}
+body.club-mode .hud-feed .is-sys {
+  color: #b8e0f0;
+  font-style: italic;
+}
+
+/* ═════ barra de abajo: chat, acciones y menú ═════ */
+body.club-mode .hud-bar {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--hud-bar);
+  padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+  border-top: 2px solid #120c07;
+  background: linear-gradient(180deg, rgba(255, 220, 160, 0.08), transparent 40%), repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.08) 0 2px, transparent 2px 46px), linear-gradient(180deg, #5a3a22, #3a2416 60%, #2a1a10);
+  box-shadow: inset 0 2px 0 #c9a874, inset 0 4px 0 rgba(18, 12, 7, 0.8), 0 -4px 10px rgba(0, 0, 0, 0.4);
+}
+body.club-mode .hud-bar__chat {
+  min-width: 0;
+}
+body.club-mode .hud-chat {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+}
+body.club-mode .hud-chat input {
+  flex: 1;
+  min-width: 0;
+}
+body.club-mode .hud-chat button[type="submit"] {
+  padding-left: 10px;
+  padding-right: 10px;
+}
+/* Barra de acciones: casillas con la tecla en la esquina */
+body.club-mode .hud-acts {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 2px solid #120c07;
+  background: rgba(18, 12, 7, 0.55);
+  box-shadow: inset 0 0 0 1px #8a6a40;
+}
+body.club-mode .hud-act {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 2px solid #120c07;
+  background: radial-gradient(circle at 40% 30%, rgba(255, 250, 230, 0.5), transparent 60%), var(--tx-grain), #d8bf8e;
+  box-shadow: inset 0 0 0 2px rgba(255, 240, 200, 0.4), inset 0 -4px 0 rgba(90, 60, 30, 0.3);
+  color: #3a2414;
+  cursor: pointer;
+}
+body.club-mode .hud-act:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+body.club-mode .hud-act:active {
+  transform: translateY(1px);
+}
+body.club-mode .hud-act.is-on {
+  box-shadow: inset 0 0 0 2px #ffd76a, 0 0 8px rgba(255, 215, 106, 0.7);
+}
+body.club-mode .hud-act__i {
+  font-size: 24px;
+  line-height: 1;
+}
+body.club-mode .hud-act__l {
+  display: none;
+}
+body.club-mode .hud-act kbd,
+body.club-mode .hud-menu__b kbd {
+  position: absolute;
+  left: 2px;
+  top: 1px;
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  color: #fff1d6;
+  font-family: var(--display);
+  font-size: 11px;
+  line-height: 1;
+  text-shadow: 0 1px 0 #000, 1px 0 0 #000, -1px 0 0 #000, 0 -1px 0 #000;
+  box-shadow: none;
+}
+body.club-mode .hud-act .hud-badge {
+  top: auto;
+  bottom: -5px;
+  right: -5px;
+}
+/* Menú del juego */
+body.club-mode .hud-menu {
+  display: flex;
+  gap: 3px;
+}
+body.club-mode .hud-menu__b {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 2px solid #120c07;
+  background: linear-gradient(180deg, #7a5232, #4a2e1a);
+  color: #f1e3c2;
+  box-shadow: inset 0 2px 0 rgba(255, 220, 160, 0.25), inset 0 -3px 0 rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+}
+body.club-mode .hud-menu__b:hover {
+  background: linear-gradient(180deg, #8a6238, #5a3a22);
+}
+body.club-mode .hud-menu__b.is-on {
+  background: linear-gradient(180deg, #d9a23a, #9a6a1a);
+  color: #3a2414;
+}
+body.club-mode .hud-menu__i {
+  font-size: 20px;
+  line-height: 1;
+}
+body.club-mode .hud-menu__l {
+  display: none;
+}
+body.club-mode .hud-menu__b kbd {
+  left: auto;
+  right: 2px;
+  top: auto;
+  bottom: 0;
+  font-size: 10px;
+}
+body.club-mode .hud-more,
+body.club-mode .hud-more__bg,
+body.club-mode .hud-more__grid {
+  display: none;
+}
+/* Gestos (caras) salen arriba de la barra */
+body.club-mode .club.is-game .ht-gestures {
+  right: 50%;
+  bottom: calc(var(--hud-bar) + 8px);
+  transform: translateX(50%);
+}
+body.club-mode .club.is-game .fm-bar {
+  bottom: calc(var(--hud-bar) + 10px);
+}
+body.club-mode .club.is-game .ht-toast {
+  top: 76px;
+  z-index: 12;
+}
+
+/* ═════ ventanas del juego ═════ */
+body.club-mode .gw-layer {
+  pointer-events: none;
+}
+body.club-mode .gw-layer .ui-sheet {
+  pointer-events: auto;
+}
+/* En PC: la ventana va donde la dejaste (left/top/ancho/alto vienen del juego) */
+@media (min-width: 701px) and (min-height: 501px), (min-width: 701px) and (orientation: portrait) {
+  body.club-mode .ui-sheet.gw {
+    transform: none;
+    right: auto;
+    bottom: auto;
+    max-width: none;
+    padding-top: 0;
+    overflow: hidden;
+    animation: gw-in 0.16s ease-out;
+  }
+  body.club-mode .ui-sheet.gw .gw-body {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+  }
+}
+@keyframes gw-in {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+body.club-mode .gw-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 6px 46px 0;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+body.club-mode .gw-head:active {
+  cursor: grabbing;
+}
+body.club-mode .gw-title {
+  margin: 4px auto 8px !important;
+  font-size: 19px !important;
+}
+body.club-mode .gw-title__i {
+  margin-right: 6px;
+}
+body.club-mode .gw-key {
+  position: absolute;
+  left: 10px;
+  top: 14px;
+  padding: 1px 6px;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  background: var(--paper-hi);
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 12px;
+}
+body.club-mode .gw-x {
+  position: absolute;
+  right: 6px;
+  top: 8px;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 2px solid var(--ink);
+  background: linear-gradient(180deg, #c8503a, #8a2a1e);
+  color: #fff1d6;
+  font-weight: 900;
+  font-size: 16px;
+  line-height: 1;
+  box-shadow: inset 0 2px 0 rgba(255, 200, 180, 0.35), 0 3px 0 rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+}
+body.club-mode .gw-x:hover {
+  filter: brightness(1.1);
+}
+
+/* ═════ menú del juego y habilidades ═════ */
+body.club-mode .gm {
+  display: grid;
+  gap: 10px;
+  padding: 0 14px 4px;
+}
+body.club-mode .gm-rows {
+  display: grid;
+  gap: 6px;
+}
+body.club-mode .gm-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 2px solid var(--ink);
+  background: var(--tx-grain), var(--paper-hi);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  box-shadow: 0 3px 0 rgba(58, 36, 20, 0.35);
+  cursor: pointer;
+}
+body.club-mode .gm-row:hover {
+  background: var(--tx-grain), #f6e9c8;
+}
+body.club-mode .gm-row.is-on {
+  background: var(--tx-grain), #ecc66a;
+}
+body.club-mode .gm-row.is-danger b {
+  color: #9a2a1e;
+}
+body.club-mode .gm-row__i {
+  font-size: 22px;
+  width: 28px;
+  text-align: center;
+}
+body.club-mode .gm-row__t {
+  display: grid;
+}
+body.club-mode .gm-row__t small {
+  color: var(--ink-2);
+  font-size: 12px;
+}
+body.club-mode .gm-h {
+  margin: 4px 0 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 16px;
+  color: var(--ink);
+  border-bottom: 2px solid var(--line);
+}
+body.club-mode .gm-keys {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 4px 12px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+body.club-mode .gm-keys kbd,
+body.club-mode .hud-skill kbd {
+  display: inline-block;
+  min-width: 18px;
+  padding: 0 5px;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  background: var(--paper-hi);
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 11px;
+  text-align: center;
+}
+body.club-mode .hud-skills {
+  display: grid;
+  gap: 8px;
+  padding: 0 14px 6px;
+}
+body.club-mode .hud-skills__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 6px;
+}
+body.club-mode .hud-skill {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 8px 4px 6px;
+  border: 2px solid var(--ink);
+  background: var(--tx-grain), var(--paper-hi);
+  color: var(--ink);
+  font: inherit;
+  box-shadow: 0 3px 0 rgba(58, 36, 20, 0.3);
+  cursor: pointer;
+}
+body.club-mode .hud-skill span {
+  font-size: 26px;
+  line-height: 1.1;
+}
+body.club-mode .hud-skill b {
+  font-size: 12px;
+}
+body.club-mode .hud-skill kbd {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+}
+body.club-mode .hud-skills__note {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+/* ════════════════════ celular (parado o acostado) ════════════════════ */
+@media (max-width: 700px), (max-height: 500px) and (orientation: landscape) {
+  body.club-mode .club.is-game .ht {
+    --hud-bar: 112px;
+  }
+  body.club-mode .hud-me {
+    top: 6px;
+    left: 6px;
+    gap: 6px;
+    max-width: calc(100% - 150px);
+    padding: 4px 8px 4px 4px;
+  }
+  body.club-mode .hud-me__face {
+    width: 42px;
+    height: 42px;
+  }
+  body.club-mode .hud-me__name {
+    font-size: 14px;
+  }
+  body.club-mode .hud-me__coins {
+    font-size: 12px;
+  }
+  body.club-mode .hud-me__place small {
+    display: none;
+  }
+  body.club-mode .hud-me__place b {
+    max-width: 120px;
+    font-size: 11px;
+  }
+  body.club-mode .hud-me__daily,
+  body.club-mode .hud-me__like {
+    min-width: 34px;
+    height: 34px;
+    font-size: 15px;
+  }
+  body.club-mode .club.is-game .ht-room .mn-hud {
+    top: 62px;
+  }
+  body.club-mode .hud-tr {
+    top: 6px;
+    right: 6px;
+    gap: 4px;
+  }
+  body.club-mode .hud-tool {
+    width: 30px;
+    height: 30px;
+    font-size: 15px;
+  }
+  body.club-mode .hud-tr .wd-mini {
+    width: 124px;
+  }
+  body.club-mode .hud-qt {
+    width: 170px;
+    max-height: 34vh;
+  }
+  body.club-mode .hud-qt__q small {
+    display: none;
+  }
+  body.club-mode .hud-feed {
+    max-width: calc(100% - 90px);
+    font-size: 12px;
+  }
+  /* La barra: acciones arriba (se deslizan) y abajo el chat con el botón ☰ */
+  body.club-mode .hud-bar {
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "acts acts" "chat more";
+    gap: 6px;
+    padding: 5px 6px calc(5px + env(safe-area-inset-bottom));
+  }
+  body.club-mode .hud-acts {
+    grid-area: acts;
+    overflow-x: auto;
+    scrollbar-width: none;
+    justify-self: stretch;
+  }
+  body.club-mode .hud-acts::-webkit-scrollbar {
+    display: none;
+  }
+  body.club-mode .hud-act {
+    flex: none;
+    width: 44px;
+    height: 44px;
+  }
+  body.club-mode .hud-act kbd {
+    display: none;
+  }
+  body.club-mode .hud-bar__chat {
+    grid-area: chat;
+  }
+  body.club-mode .hud-menu {
+    display: none;
+  }
+  body.club-mode .hud-more {
+    grid-area: more;
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 40px;
+    padding: 0;
+    border: 2px solid #120c07;
+    background: linear-gradient(180deg, #d9a23a, #9a6a1a);
+    color: #3a2414;
+    font-size: 22px;
+    font-weight: 900;
+    box-shadow: inset 0 2px 0 rgba(255, 240, 200, 0.4);
+  }
+  body.club-mode .hud-more__bg {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: rgba(18, 12, 8, 0.45);
+  }
+  body.club-mode .hud-more__grid {
+    position: absolute;
+    right: 6px;
+    bottom: calc(100% + 6px);
+    z-index: 21;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    width: min(330px, calc(100vw - 12px));
+    padding: 10px;
+    border: 8px solid transparent;
+    border-image: var(--tx-sheet) 48 / 24px round;
+    background: var(--stain-sheet), var(--tx-grain) 0 0 / 256px 256px, var(--paper-fill);
+    background-clip: padding-box;
+    box-sizing: border-box;
+  }
+  body.club-mode .hud-more__grid button {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    padding: 8px 2px 6px;
+    border: 2px solid var(--ink);
+    background: var(--tx-grain), var(--paper-hi);
+    color: var(--ink);
+    font: inherit;
+    box-shadow: 0 3px 0 rgba(58, 36, 20, 0.3);
+  }
+  body.club-mode .hud-more__grid button.is-on {
+    background: var(--tx-grain), #ecc66a;
+  }
+  body.club-mode .hud-more__grid span {
+    font-size: 26px;
+    line-height: 1.1;
+  }
+  body.club-mode .hud-more__grid small {
+    font-size: 12px;
+    font-weight: 700;
+  }
+  /* Ventanas: casi toda la pantalla y sin arrastrar */
+  body.club-mode .ui-sheet.gw,
+  body.club-mode .ui-sheet.gw.is-sm,
+  body.club-mode .ui-sheet.gw.is-md,
+  body.club-mode .ui-sheet.gw.is-lg,
+  body.club-mode .ui-sheet.gw.is-xl {
+    width: 98vw;
+    max-height: 90dvh;
+    transform: translate(-50%, -50%);
+  }
+  body.club-mode .gw-head {
+    cursor: default;
+    min-height: 46px;
+  }
+  body.club-mode .gw-key {
+    display: none;
+  }
+  body.club-mode .gw-title {
+    font-size: 16px !important;
+  }
+  /* En celular no hay teclado */
+  body.club-mode .gm-h:has(+ .gm-keys),
+  body.club-mode .gm-keys {
+    display: none;
+  }
+}
+/* Celular acostado: la barra en una sola fila (chat · acciones · ☰), el marco
+   del jugador y el minimapa más chicos, y las ventanas casi a pantalla completa */
+@media (max-height: 500px) and (orientation: landscape) {
+  body.club-mode .club.is-game .ht {
+    --hud-bar: 54px;
+  }
+  body.club-mode .hud-bar {
+    grid-template-columns: minmax(170px, 1fr) minmax(0, max-content) auto;
+    grid-template-areas: "chat acts more";
+    align-items: center;
+    padding: 4px 8px calc(4px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left));
+  }
+  body.club-mode .hud-acts {
+    max-width: 52vw;
+  }
+  body.club-mode .hud-act {
+    width: 40px;
+    height: 40px;
+  }
+  body.club-mode .hud-act__i {
+    font-size: 21px;
+  }
+  body.club-mode .hud-more {
+    height: 40px;
+  }
+  body.club-mode .hud-more__grid {
+    grid-template-columns: repeat(5, 1fr);
+    width: min(440px, calc(100vw - 12px));
+    max-height: calc(100dvh - var(--hud-bar) - 16px);
+    overflow-y: auto;
+  }
+  body.club-mode .hud-qt {
+    display: none;
+  }
+  body.club-mode .hud-me {
+    top: 4px;
+    left: calc(4px + env(safe-area-inset-left));
+    padding: 3px 6px 3px 3px;
+  }
+  body.club-mode .hud-me__face {
+    width: 38px;
+    height: 38px;
+  }
+  body.club-mode .hud-tr {
+    top: 4px;
+    right: calc(4px + env(safe-area-inset-right));
+  }
+  body.club-mode .hud-tr .wd-mini {
+    width: 110px;
+  }
+  /* Ventanas: casi toda la pantalla; la cabecera delgada para que quepa el contenido */
+  body.club-mode .ui-sheet.gw,
+  body.club-mode .ui-sheet.gw.is-sm,
+  body.club-mode .ui-sheet.gw.is-md,
+  body.club-mode .ui-sheet.gw.is-lg,
+  body.club-mode .ui-sheet.gw.is-xl {
+    width: min(96vw, 900px);
+    max-height: 96dvh;
+  }
+  body.club-mode .gw-head {
+    min-height: 36px;
+  }
+  body.club-mode .gw-title {
+    font-size: 14px !important;
+  }
+}
+
+/* ════════════════════ ventanas flotantes de herramientas ════════════════════ */
+body.club-mode .fw,
+body.club-mode .fw.cas-panel,
+body.club-mode .fw.wd-terrain {
+  position: fixed;
+  right: auto;
+  bottom: auto;
+  transform: none;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-width: none;
+  overflow: hidden;
+  border: 2px solid #120c07;
+  border-radius: 3px;
+  background: var(--stain-sheet), var(--tx-grain) 0 0 / 256px 256px, var(--paper-fill);
+  box-shadow: inset 0 0 0 2px #c9a874, 0 8px 0 rgba(0, 0, 0, 0.3), 0 14px 24px rgba(0, 0, 0, 0.4);
+  border-image: none;
+  filter: none;
+  color: var(--ink);
+  animation: fw-in 0.14s ease-out;
+}
+@keyframes fw-in {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+body.club-mode .fw-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 3px 4px 3px 8px;
+  background: linear-gradient(180deg, #7a5232, #4a2e1a);
+  border-bottom: 2px solid #120c07;
+  color: #fff1d6;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+body.club-mode .fw-head:active {
+  cursor: grabbing;
+}
+body.club-mode .fw-icon {
+  font-size: 16px;
+  line-height: 1;
+}
+body.club-mode .fw-title {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+body.club-mode .fw-title b {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  color: #fff1d6;
+  text-shadow: 0 2px 0 #120c07;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body.club-mode .fw-title b::before,
+body.club-mode .fw-title b::after {
+  display: none;
+}
+body.club-mode .fw-title small {
+  color: #e0c890;
+  font-size: 11px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body.club-mode .fw-btn {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 2px solid #120c07;
+  background: var(--tx-grain), #e6d1a6;
+  color: #3a2414;
+  font-weight: 900;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+}
+body.club-mode .fw-btn.is-x {
+  background: linear-gradient(180deg, #c8503a, #8a2a1e);
+  color: #fff1d6;
+}
+body.club-mode .fw-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+}
+body.club-mode .fw.is-min {
+  height: auto !important;
+}
+/* Esquina para estirar (en pixeles, como un gancho) */
+body.club-mode .fw-grip {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  width: 16px;
+  height: 16px;
+  cursor: nwse-resize;
+  touch-action: none;
+  background: linear-gradient(135deg, transparent 0 50%, #3a2414 50% 58%, transparent 58% 66%, #3a2414 66% 74%, transparent 74% 82%, #3a2414 82% 90%, transparent 90%);
+}
+/* Cada herramienta adentro: llenan la ventana y se desplazan solas */
+body.club-mode .fw.cas-panel .cas-panel__body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+body.club-mode .fw.bd-win .bd {
+  flex: 1;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  padding: 6px 8px 10px;
+  border-image: none;
+  filter: none;
+}
+body.club-mode .fw.bd-win .bd-items {
+  flex: 1;
+  min-height: 0;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+body.club-mode .fw.bd-win .bd-cats {
+  flex-wrap: wrap;
+}
+body.club-mode .fw.bd-win .bd-help {
+  flex: none;
+}
+body.club-mode .fw.wd-terrain .wd-terrain__pal {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+}
+body.club-mode .fw.wd-terrain .wd-terrain__tiles {
+  flex: 1;
+  min-height: 60px;
+  max-height: none;
+  align-content: flex-start;
+}
+body.club-mode .fw.wd-terrain .ht-label,
+body.club-mode .fw.wd-terrain small {
+  color: var(--ink-2);
+}
+
+/* Celular: las ventanas de herramientas se pegan abajo (y se pueden doblar) */
+@media (max-width: 700px), (max-height: 500px) and (orientation: landscape) {
+  body.club-mode .fw,
+  body.club-mode .fw.cas-panel,
+  body.club-mode .fw.wd-terrain {
+    left: 0 !important;
+    right: 0;
+    top: auto !important;
+    bottom: var(--hud-bar, 112px);
+    width: auto !important;
+    height: auto;
+    max-height: 52dvh;
+  }
+  body.club-mode .fw.cas-panel.is-fixed {
+    height: min(480px, 60dvh);
+    max-height: 60dvh;
+  }
+  body.club-mode .fw-grip {
+    display: none;
+  }
+  body.club-mode .fw-head {
+    cursor: default;
+  }
+}
+body.club-mode .fw.wd-terrain .wd-terrain__pal > small {
+  flex: none;
+}
+
+/* ═════ aguante para correr (en el marco del jugador) ═════ */
+body.club-mode .hud-me__stam {
+  position: relative;
+  display: block;
+  width: 120px;
+  height: 6px;
+  margin-top: 2px;
+  border: 1px solid #120c07;
+  background: #2a1a10;
+}
+body.club-mode .hud-me__stam i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: linear-gradient(180deg, #b8e05a, #6a9a2a);
+  transition: width 0.12s linear;
+}
+body.club-mode .hud-me__stam.is-run i {
+  background: linear-gradient(180deg, #ffe07a, #d89a2a);
+}
+body.club-mode .hud-me__stam.is-low i {
+  background: linear-gradient(180deg, #f0806a, #b8402f);
+}
+
+/* ═════ joystick (celular) ═════ */
+body.club-mode .hud-joy {
+  position: absolute;
+  left: 14px;
+  bottom: 16px;
+  z-index: 9;
+  width: 112px;
+  height: 112px;
+  border: 3px solid rgba(18, 12, 7, 0.75);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 240, 200, 0.18), rgba(18, 12, 7, 0.35));
+  box-shadow: inset 0 0 0 2px rgba(201, 168, 116, 0.6);
+  touch-action: none;
+  user-select: none;
+}
+body.club-mode .hud-joy__knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  border: 3px solid #120c07;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f6e6b8, #c9a874 60%, #8a6a40);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+}
+body.club-mode .hud-joy.is-on .hud-joy__knob {
+  transition: none;
+}
+body.club-mode .hud-joy:not(.is-on) .hud-joy__knob {
+  transition: transform 0.12s ease-out;
+}
+@media (pointer: coarse) {
+  body.club-mode .hud-feed {
+    left: 136px;
+    max-width: calc(100% - 150px);
+  }
+}
+
+/* Botón de voltereta (celular), junto al joystick */
+body.club-mode .hud-roll {
+  position: absolute;
+  left: 132px;
+  bottom: 22px;
+  z-index: 9;
+  width: 54px;
+  height: 54px;
+  padding: 0;
+  border: 3px solid #120c07;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #c8e8ff, #5a9ad8 60%, #2a5a8a);
+  color: #fff;
+  font-size: 24px;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.4);
+  touch-action: none;
+}
+body.club-mode .hud-roll:active {
+  transform: translateY(2px);
+}
+body.club-mode .hud-roll.is-off {
+  filter: grayscale(0.8) brightness(0.7);
+}
+@media (pointer: coarse) {
+  body.club-mode .hud-feed {
+    left: 196px;
+    max-width: calc(100% - 210px);
+  }
+}
+
+/* Pantallas táctiles: sin las letras de los atajos de teclado */
+@media (hover: none) and (pointer: coarse) {
+  body.club-mode .hud-act kbd,
+  body.club-mode .hud-menu__b kbd,
+  body.club-mode .gw-key,
+  body.club-mode .hud-skill kbd,
+  body.club-mode .gm-h:has(+ .gm-keys),
+  body.club-mode .gm-keys {
+    display: none;
+  }
+}
+
+/* ═════ mina en el celular ═════ */
+/* Parado: el panel de la mina debajo del marco del jugador (no encimado) y la
+   voz arriba a la derecha, debajo de los botones (no tapada por el marco) */
+@media (max-width: 700px) {
+  body.club-mode .club.is-game .ht-room .mn-hud {
+    top: 84px;
+    left: 6px;
+  }
+  body.club-mode .club.is-game .vc-dock {
+    top: 44px;
+    right: 6px;
+    left: auto;
+    transform: none;
+    max-width: calc(100% - 12px);
+  }
+  body.club-mode .club.is-game:has(.vc-dock) .hud-tr .wd-mini {
+    margin-top: 44px;
+  }
+}
+/* Acostado: el panel de la mina compacto y los botones de la mina en dos
+   columnas (en una sola se salían por arriba de la pantalla) */
+@media (max-height: 500px) and (orientation: landscape) {
+  body.club-mode .club.is-game .ht-room .mn-hud {
+    top: 72px;
+    left: calc(4px + env(safe-area-inset-left));
+    min-width: 0;
+    width: 200px;
+    gap: 3px;
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+  body.club-mode .club.is-game .ht-room .mn-hud__title b {
+    font-size: 14px;
+  }
+  body.club-mode .club.is-game .ht-room .mn-hud__title small,
+  body.club-mode .club.is-game .ht-room .mn-gear {
+    display: none;
+  }
+  body.club-mode .club.is-game .mn-actions {
+    right: calc(6px + env(safe-area-inset-right));
+    bottom: 6px;
+    flex-wrap: wrap-reverse;
+    align-content: flex-start;
+    max-height: 168px;
+    gap: 6px;
+  }
+  body.club-mode .club.is-game .mn-act {
+    width: 42px;
+    height: 42px;
+    font-size: 19px;
+  }
+  body.club-mode .club.is-game .mn-act.is-atk {
+    width: 60px;
+    height: 60px;
+  }
+  body.club-mode .club.is-game .vc-dock {
+    top: 4px;
+  }
+}
+
+/* ═════ aviso: gira el teléfono ═════ */
+body.club-mode .rot-hint {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(18, 12, 8, 0.72);
+}
+body.club-mode .rot-hint__card {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  width: min(340px, 100%);
+  padding: 18px 16px;
+  border: 8px solid transparent;
+  border-image: var(--tx-sheet) 48 / 24px round;
+  background: var(--stain-sheet), var(--tx-grain) 0 0 / 256px 256px, var(--paper-fill);
+  background-clip: padding-box;
+  color: var(--ink);
+  text-align: center;
+}
+body.club-mode .rot-hint__art {
+  image-rendering: pixelated;
+  animation: rot-hint-tip 1.6s ease-in-out infinite;
+}
+@keyframes rot-hint-tip {
+  0%,
+  35% {
+    transform: rotate(-90deg);
+  }
+  60%,
+  100% {
+    transform: rotate(0deg);
+  }
+}
+body.club-mode .rot-hint__card b {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 22px;
+}
+body.club-mode .rot-hint__card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.35;
+}
+body.club-mode .rot-hint__card small {
+  color: var(--ink-2);
+  font-size: 12px;
+}
+body.club-mode .rot-hint__btns {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  body.club-mode .rot-hint__art {
+    animation: none;
+  }
+}
+
+/* Celular acostado: las ventanas de juegos y tiendas usan todo el alto que hay
+   arriba de la barra (en 52% del alto no cabía la mesa); la de pesca no, para
+   que se vea el agua donde se lanza */
+@media (max-height: 500px) and (orientation: landscape) {
+  body.club-mode .fw,
+  body.club-mode .fw.cas-panel,
+  body.club-mode .fw.wd-terrain {
+    max-height: calc(100dvh - var(--hud-bar, 54px) - 6px);
+  }
+  body.club-mode .fw.cas-panel.is-fixed,
+  body.club-mode .fw.cas-panel.is-wide {
+    height: calc(100dvh - var(--hud-bar, 54px) - 6px);
+    max-height: calc(100dvh - var(--hud-bar, 54px) - 6px);
+  }
+  body.club-mode .fw-head {
+    min-height: 30px;
+  }
+}
+
+/* Blackjack: «Sentarse» cabe en su lugar aunque la mesa sea angosta */
+body.club-mode .cas-sit {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 640px) {
+  body.club-mode .cas-sit {
+    font-size: 10px;
+    padding: 6px 1px;
+  }
+}
+
+/* Teléfonos angostos (360-380 px): el marco del jugador y los botones de arriba no se enciman */
+@media (max-width: 380px) {
+  body.club-mode .hud-me {
+    max-width: calc(100% - 170px);
+  }
+  body.club-mode .hud-tr {
+    gap: 3px;
+  }
+  body.club-mode .hud-tool {
+    width: 27px;
+    height: 27px;
+    font-size: 13px;
+  }
+  body.club-mode .hud-tr .wd-mini {
+    width: 110px;
+  }
+}
+
+/* ════════════════════ granja (estilo MMO) ════════════════════
+   Panel de estado (arriba a la izquierda, como el de la mina), columna de
+   edificios (derecha) y barra de herramientas tipo «hotbar» (abajo al centro) */
+body.club-mode .club.is-game .ht-room .fm2-hud {
+  top: 84px;
+  max-width: 270px;
+}
+body.club-mode .fm2-hud button {
+  pointer-events: auto;
+}
+body.club-mode .fm2-lv {
+  display: grid;
+  gap: 3px;
+  font-family: var(--display);
+  font-size: 12.5px;
+  color: var(--ink);
+}
+body.club-mode .fm2-lv__bar {
+  display: block;
+  height: 9px;
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  background: #3a2414;
+  overflow: hidden;
+}
+body.club-mode .fm2-lv__bar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(180deg, #e9d36a 0 35%, #c89a2a 35% 75%, #94701c 75%);
+  transition: width 0.3s;
+}
+body.club-mode .fm2-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+body.club-mode .fm2-chips span {
+  padding: 1px 6px;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  background: rgba(255, 248, 224, 0.55);
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+body.club-mode .fm2-chips span.is-warn {
+  background: #f2b49e;
+}
+body.club-mode .fm2-cta {
+  display: grid;
+  gap: 5px;
+  margin-top: 2px;
+}
+body.club-mode .fm2-cta .cas-btn {
+  padding: 5px 8px;
+  font-size: 13px;
+}
+
+/* edificios: columna de botones cuadrados a la derecha (como los de la mina) */
+body.club-mode .fm2-dock {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 6;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 8px;
+}
+body.club-mode .fm2-dock__b {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  font-size: 22px;
+}
+body.club-mode .fm2-dock__b.is-hot {
+  animation: hud-pulse 1.2s ease-in-out infinite;
+}
+/* el nombre sale al pasar el mouse (en computadora) */
+@media (hover: hover) {
+  body.club-mode .fm2-dock__b::after {
+    content: attr(data-label);
+    position: absolute;
+    right: calc(100% + 10px);
+    top: 50%;
+    padding: 3px 9px;
+    border: 2px solid var(--ink);
+    border-radius: 3px;
+    background: var(--paper-fill);
+    color: var(--ink);
+    font-family: var(--display);
+    font-size: 13px;
+    white-space: nowrap;
+    transform: translate(6px, -50%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.12s, transform 0.12s;
+    filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.45));
+  }
+  body.club-mode .fm2-dock__b:hover::after {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+}
+
+/* herramientas: la barra de casillas, el nombre de la elegida y las semillas */
+body.club-mode .fm2-hot {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  z-index: 6;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  max-width: calc(100% - 20px);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+body.club-mode .fm2-hot > * {
+  pointer-events: auto;
+}
+body.club-mode .fm2-bar,
+body.club-mode .fm2-pick {
+  display: flex;
+  gap: 4px;
+  border: 6px solid transparent;
+  border-image: var(--tx-strip) 40 / 16px round;
+  background: var(--stain-strip), var(--tx-grain) 0 0 / 256px 256px, var(--paper-fill);
+  background-clip: padding-box;
+  filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.45)) drop-shadow(0 10px 14px rgba(0, 0, 0, 0.3));
+}
+body.club-mode .fm2-pick {
+  max-width: min(520px, calc(100vw - 20px));
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+body.club-mode .fm2-pick::-webkit-scrollbar {
+  display: none;
+}
+body.club-mode .fm2-pick__empty {
+  padding: 5px 10px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+body.club-mode .fm2-tip {
+  display: grid;
+  justify-items: center;
+  max-width: min(440px, calc(100vw - 20px));
+  padding: 3px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  background: rgba(255, 248, 224, 0.92);
+  color: var(--ink);
+  text-align: center;
+  pointer-events: none !important;
+  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.4));
+}
+body.club-mode .fm2-tip b {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 14px;
+}
+body.club-mode .fm2-tip span {
+  font-family: var(--body, inherit);
+  font-size: 13px;
+}
+body.club-mode .fm2-tip small {
+  color: var(--ink-2);
+  font-size: 11.5px;
+  line-height: 1.2;
+}
+body.club-mode .fm2-slot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  border: 4px solid transparent;
+  border-image: var(--tx-slot) 24 / 11px round;
+  background: var(--stain-slot), var(--tx-grain) 0 0 / 256px 256px, var(--paper-fill);
+  background-clip: padding-box;
+  color: var(--ink);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.08s, filter 0.12s;
+}
+body.club-mode .fm2-slot:hover {
+  filter: brightness(1.06);
+}
+body.club-mode .fm2-slot:active {
+  transform: translateY(2px);
+}
+/* la elegida: marco dorado, un poco arriba */
+body.club-mode .fm2-slot.is-on {
+  outline: 3px solid #ffd76a;
+  outline-offset: -1px;
+  box-shadow: 0 0 0 5px rgba(18, 12, 7, 0.75);
+  transform: translateY(-3px);
+  filter: brightness(1.1);
+}
+body.club-mode .fm2-slot__i {
+  font-size: 25px;
+  line-height: 1;
+}
+body.club-mode .fm2-slot__k {
+  position: absolute;
+  left: 1px;
+  top: -1px;
+  font-family: var(--display);
+  font-style: normal;
+  font-size: 11px;
+  color: var(--ink);
+}
+body.club-mode .fm2-slot__lv {
+  position: absolute;
+  right: 1px;
+  bottom: -2px;
+  font-family: var(--display);
+  font-style: normal;
+  font-size: 10px;
+  color: #3e6a1c;
+}
+body.club-mode .fm2-slot__n {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  min-width: 16px;
+  padding: 0 3px;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  background: #fff3c8;
+  color: var(--ink);
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 10.5px;
+  line-height: 13px;
+}
+body.club-mode .fm2-slot.is-sm {
+  width: 42px;
+  height: 42px;
+}
+body.club-mode .fm2-slot.is-sm .fm2-slot__i {
+  font-size: 21px;
+}
+@media (hover: none) and (pointer: coarse) {
+  body.club-mode .fm2-slot__k {
+    display: none;
+  }
+}
+
+/* granja en el celular parado: barra a todo lo ancho abajo; el joystick sube */
+@media (max-width: 700px) {
+  body.club-mode .club.is-game .ht-room .fm2-hud {
+    top: 78px;
+    left: 6px;
+    max-width: 220px;
+    min-width: 0;
+  }
+  body.club-mode .fm2-hud .fm2-chips span {
+    font-size: 10.5px;
+  }
+  body.club-mode .fm2-hot {
+    bottom: 6px;
+    gap: 4px;
+  }
+  body.club-mode .fm2-bar {
+    gap: 3px;
+    border-width: 5px;
+  }
+  body.club-mode .fm2-slot {
+    width: 38px;
+    height: 38px;
+    border-width: 3px;
+  }
+  body.club-mode .fm2-slot__i {
+    font-size: 20px;
+  }
+  body.club-mode .fm2-slot.is-sm {
+    width: 36px;
+    height: 36px;
+  }
+  body.club-mode .fm2-tip small {
+    display: none;
+  }
+  body.club-mode .fm2-tip {
+    padding: 1px 10px;
+  }
+  body.club-mode .fm2-dock {
+    right: 6px;
+    bottom: 96px;
+    gap: 6px;
+  }
+  body.club-mode .fm2-dock__b {
+    width: 42px;
+    height: 42px;
+    font-size: 19px;
+  }
+  body.club-mode .club.is-game .ht:has(.fm2-hot) .hud-joy,
+  body.club-mode .club.is-game .ht:has(.fm2-hot) .hud-roll {
+    translate: 0 -84px;
+  }
+  body.club-mode .club.is-game .ht:has(.fm2-pick) .hud-joy,
+  body.club-mode .club.is-game .ht:has(.fm2-pick) .hud-roll {
+    translate: 0 -132px;
+  }
+  body.club-mode .club.is-game .ht:has(.fm2-pick) .fm2-dock {
+    bottom: 144px;
+  }
+}
+/* granja en el celular acostado: todo compacto; edificios en dos columnas */
+@media (max-height: 500px) and (orientation: landscape) {
+  body.club-mode .club.is-game .ht-room .fm2-hud {
+    top: 72px;
+    left: calc(4px + env(safe-area-inset-left));
+    width: 200px;
+    min-width: 0;
+    gap: 3px;
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+  body.club-mode .fm2-hud .mn-hud__title b {
+    font-size: 14px;
+  }
+  body.club-mode .fm2-hud .fm2-chips {
+    display: none;
+  }
+  body.club-mode .fm2-cta .cas-btn {
+    padding: 3px 6px;
+    font-size: 12px;
+  }
+  body.club-mode .fm2-hot {
+    bottom: 4px;
+    gap: 3px;
+    left: calc(50% + 30px);
+  }
+  body.club-mode .fm2-bar {
+    gap: 3px;
+    border-width: 5px;
+  }
+  body.club-mode .fm2-slot {
+    width: 36px;
+    height: 36px;
+    border-width: 3px;
+  }
+  body.club-mode .fm2-slot__i {
+    font-size: 19px;
+  }
+  body.club-mode .fm2-slot.is-sm {
+    width: 34px;
+    height: 34px;
+  }
+  body.club-mode .fm2-tip small {
+    display: none;
+  }
+  body.club-mode .fm2-tip {
+    padding: 0 10px;
+  }
+  body.club-mode .fm2-dock {
+    right: calc(6px + env(safe-area-inset-right));
+    bottom: 6px;
+    flex-wrap: wrap-reverse;
+    align-content: flex-start;
+    max-height: 190px;
+    gap: 6px;
+  }
+  body.club-mode .fm2-dock__b {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+}
+
+/* Tiendas de la granja en pantallas angostas: la cantidad y el precio van en su
+   propia fila debajo (antes tapaban el «tienes N») */
+@media (max-width: 520px) {
+  body.club-mode .fs-item:has(> .fm-buyrow) {
+    flex-wrap: wrap;
+  }
+  body.club-mode .fs-item > .fm-buyrow {
+    flex: 1 1 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* ════════════════════ Celular: lo mínimo en pantalla ════════════════════
+   En el teléfono solo se ve lo esencial (tu dinero, el joystick y las
+   herramientas). Lo demás va guardado en botones redondos que abren su menú:
+   ⚙️ opciones (arriba a la derecha), 🛖 la granja, 💬 el chat, 👋 los gestos y
+   ☰ el menú del juego (abajo a la derecha). */
+
+/* Botones que solo existen en el celular */
+body.club-mode .hud-mb,
+body.club-mode .hud-tools__tog,
+body.club-mode .fm2-dock__tog,
+body.club-mode .fm2-dock__bg,
+body.club-mode .fm2-hud__lv,
+body.club-mode .hud-ges,
+body.club-mode .hud-ges__bg {
+  display: none;
+}
+body.club-mode .fm2-dock__l {
+  display: none;
+}
+/* El título del estado de la granja ahora es un botón: se ve igual que antes */
+body.club-mode .fm2-hud__tog {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: default;
+}
+
+/* Nada de zoom ni de arrastrar la página: el juego siempre mide la pantalla */
+html:has(body.club-mode),
+body.club-mode {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+@media (pointer: coarse) {
+  /* Con letra menor a 16px el teléfono hace zoom al escribir y la página se descuadra */
+  body.club-mode input,
+  body.club-mode textarea,
+  body.club-mode select {
+    font-size: 16px !important;
+  }
+}
+
+@media (max-width: 700px), (max-height: 500px) and (orientation: landscape) {
+  body.club-mode .club.is-game .ht {
+    --hud-bar: 0px;
+    --mb: 44px;
+  }
+  /* Botón redondo de madera */
+  body.club-mode .hud-mb,
+  body.club-mode .hud-more,
+  body.club-mode .hud-tools__tog,
+  body.club-mode .fm2-dock__tog {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: var(--mb);
+    height: var(--mb);
+    padding: 0;
+    border: 3px solid #120c07;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #f6e6b8, #d9b878 55%, #9a7440);
+    color: #3a2414;
+    font-size: 21px;
+    font-weight: 900;
+    line-height: 1;
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.45);
+    pointer-events: auto;
+  }
+  body.club-mode .hud-mb.is-on,
+  body.club-mode .hud-more.is-on,
+  body.club-mode .hud-tools__tog.is-on,
+  body.club-mode .fm2-dock__tog.is-on {
+    background: radial-gradient(circle at 35% 30%, #fff2c0, #ecc66a 55%, #b08a2a);
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
+  }
+
+  /* ── arriba a la izquierda: solo tu cara y tu dinero ── */
+  body.club-mode .hud-me {
+    gap: 6px;
+    padding: 3px 10px 3px 3px;
+    max-width: calc(100% - 70px);
+  }
+  body.club-mode .hud-me__face {
+    width: 36px;
+    height: 36px;
+  }
+  body.club-mode .hud-me__name,
+  body.club-mode .hud-me__place {
+    display: none;
+  }
+  body.club-mode .hud-me__coins {
+    font-size: 13px;
+  }
+  body.club-mode .hud-me__daily,
+  body.club-mode .hud-me__like {
+    min-width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+
+  /* ── arriba a la derecha: un botón ⚙️ que abre las opciones hacia abajo ── */
+  body.club-mode .hud-tools {
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+  body.club-mode .hud-tools:not(.is-open) .hud-tool:not(.hud-tools__tog) {
+    display: none;
+  }
+  body.club-mode .hud-tools.is-open .hud-tool:not(.hud-tools__tog) {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.45);
+  }
+  body.club-mode .hud-tr .wd-mini,
+  body.club-mode .hud-qt,
+  body.club-mode .hud-feed {
+    display: none;
+  }
+
+  /* ── abajo a la derecha: ☰ menú, 👋 gestos y 💬 chat (una columna de botones) ── */
+  body.club-mode .club.is-game .hud-bar {
+    position: absolute;
+    right: calc(8px + env(safe-area-inset-right));
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    left: auto;
+    z-index: 11;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 8px;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    pointer-events: none;
+  }
+  body.club-mode .club.is-game .hud-bar > * {
+    pointer-events: auto;
+  }
+  body.club-mode .hud-more {
+    order: 0;
+  }
+  body.club-mode .hud-mb--ges {
+    order: 1;
+  }
+  body.club-mode .hud-mb--chat {
+    order: 2;
+  }
+  body.club-mode .hud-acts {
+    order: 3;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 8px;
+    max-width: none;
+    padding: 0;
+    border: 0;
+    background: none;
+    overflow: visible;
+  }
+  /* Las acciones del lugar (pescar, ruleta…) se quedan; los gestos van en 👋 */
+  body.club-mode .hud-act.is-gesture {
+    display: none;
+  }
+  body.club-mode .hud-act {
+    width: var(--mb);
+    height: var(--mb);
+    border: 3px solid #120c07;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #f6e6b8, #d9b878 55%, #9a7440);
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.45);
+  }
+  body.club-mode .hud-act__l {
+    display: none;
+  }
+  body.club-mode .hud-act__i {
+    font-size: 20px;
+  }
+  /* El chat: escondido hasta que tocas 💬; sale a lo ancho, abajo */
+  body.club-mode .hud-bar__chat {
+    display: none;
+  }
+  body.club-mode .hud-bar.is-chat .hud-bar__chat {
+    position: fixed;
+    left: calc(6px + env(safe-area-inset-left));
+    right: calc(60px + env(safe-area-inset-right));
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    z-index: 30;
+    display: block;
+    padding: 5px;
+    border: 2px solid #120c07;
+    background: linear-gradient(180deg, #5a3a22, #3a2416);
+    box-shadow: inset 0 2px 0 #c9a874, 0 4px 10px rgba(0, 0, 0, 0.45);
+  }
+  /* Gestos: rejilla que sale junto a la columna de botones */
+  body.club-mode .hud-ges__bg {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: rgba(18, 12, 8, 0.35);
+  }
+  body.club-mode .hud-ges {
+    position: absolute;
+    right: calc(100% + 8px);
+    bottom: 0;
+    z-index: 21;
+    display: grid;
+    grid-template-columns: repeat(3, 62px);
+    gap: 6px;
+    padding: 8px;
+    border: 8px solid transparent;
+    border-image: var(--tx-sheet) 48 / 24px round;
+    background: var(--stain-sheet), var(--tx-grain) 0 0 / 256px 256px, var(--paper-fill);
+    background-clip: padding-box;
+  }
+  body.club-mode .hud-ges button {
+    display: grid;
+    justify-items: center;
+    gap: 1px;
+    padding: 6px 2px 4px;
+    border: 2px solid var(--ink);
+    background: var(--tx-grain), var(--paper-hi);
+    color: var(--ink);
+    font: inherit;
+    box-shadow: 0 3px 0 rgba(58, 36, 20, 0.3);
+  }
+  body.club-mode .hud-ges button.is-on {
+    background: var(--tx-grain), #ecc66a;
+  }
+  body.club-mode .hud-ges span {
+    font-size: 24px;
+    line-height: 1.1;
+  }
+  body.club-mode .hud-ges small {
+    font-size: 11px;
+    font-weight: 700;
+  }
+  body.club-mode .hud-more__grid {
+    right: calc(100% + 8px);
+    bottom: 0;
+  }
+  body.club-mode .club.is-game .ht-gestures {
+    bottom: 70px;
+  }
+
+  /* ── granja: el estado es una etiqueta chiquita que se abre al tocarla ── */
+  body.club-mode .club.is-game .ht-room .fm2-hud {
+    top: 60px;
+    left: calc(6px + env(safe-area-inset-left));
+    width: auto;
+    min-width: 0;
+    max-width: 230px;
+    gap: 4px;
+    padding: 4px 9px;
+    pointer-events: auto;
+  }
+  body.club-mode .fm2-hud__tog {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+  body.club-mode .fm2-hud .fm2-hud__tog b {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  body.club-mode .fm2-hud .fm2-hud__tog small {
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  body.club-mode .fm2-hud__lv {
+    display: inline-block;
+    padding: 0 5px;
+    border: 2px solid var(--ink);
+    border-radius: 3px;
+    background: #ecc66a;
+    color: var(--ink);
+    font-size: 11px;
+    font-style: normal;
+    font-weight: 800;
+  }
+  body.club-mode .fm2-hud:not(.is-open) .fm2-hud__tog small,
+  body.club-mode .fm2-hud:not(.is-open) .fm2-lv,
+  body.club-mode .fm2-hud:not(.is-open) .fm2-chips {
+    display: none;
+  }
+  /* Quien no tiene terreno todavía ve siempre el botón para comprarlo */
+  body.club-mode .fm2-hud:not(.is-open):not(.is-new) .fm2-cta {
+    display: none;
+  }
+  body.club-mode .fm2-hud.is-open .fm2-hud__lv {
+    display: none;
+  }
+  body.club-mode .fm2-hud.is-open .fm2-hud__tog {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+  body.club-mode .fm2-hud .fm2-chips {
+    display: flex;
+  }
+
+  /* ── granja: los edificios en un solo botón 🛖 (abajo del ⚙️) ── */
+  body.club-mode .fm2-dock,
+  body.club-mode .club.is-game .ht:has(.fm2-pick) .fm2-dock {
+    top: 58px;
+    right: calc(8px + env(safe-area-inset-right));
+    bottom: auto;
+    z-index: 12;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: flex-end;
+    max-height: none;
+    gap: 6px;
+  }
+  body.club-mode .fm2-dock__tog {
+    display: grid;
+  }
+  body.club-mode .fm2-dock:not(.is-open) .fm2-dock__b:not(.fm2-dock__tog) {
+    display: none;
+  }
+  body.club-mode .fm2-dock.is-open .fm2-dock__b:not(.fm2-dock__tog) {
+    display: flex;
+    gap: 8px;
+    width: auto;
+    min-width: 168px;
+    height: 40px;
+    padding: 0 12px 0 8px;
+    justify-content: flex-start;
+    font-size: 20px;
+  }
+  body.club-mode .fm2-dock.is-open .fm2-dock__l {
+    display: inline;
+    font-family: var(--display);
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  body.club-mode .fm2-dock__bg {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 11;
+    background: rgba(18, 12, 8, 0.35);
+  }
+  /* Con el ⚙️ abierto, el 🛖 se esconde para no encimarse */
+  body.club-mode .club.is-game .ht:has(.hud-tools.is-open) .fm2-dock {
+    display: none;
+  }
+
+  /* ── granja: herramientas abajo al centro, sin el letrero del nombre ── */
+  body.club-mode .fm2-tip {
+    display: none;
+  }
+  body.club-mode .fm2-hot {
+    bottom: calc(6px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Celular parado: la barra de herramientas ocupa lo ancho, así que el joystick
+   y los botones de la derecha se suben arriba de ella */
+@media (max-width: 700px) {
+  body.club-mode .club.is-game .ht:has(.fm2-hot) .hud-bar {
+    bottom: calc(66px + env(safe-area-inset-bottom));
+  }
+  body.club-mode .club.is-game .ht:has(.fm2-pick) .hud-bar {
+    bottom: calc(112px + env(safe-area-inset-bottom));
+  }
+  body.club-mode .club.is-game .ht:has(.fm2-hot) .hud-joy,
+  body.club-mode .club.is-game .ht:has(.fm2-hot) .hud-roll {
+    translate: 0 -56px;
+  }
+  body.club-mode .club.is-game .ht:has(.fm2-pick) .hud-joy,
+  body.club-mode .club.is-game .ht:has(.fm2-pick) .hud-roll {
+    translate: 0 -102px;
+  }
+}
+@media (max-width: 700px), (max-height: 500px) and (orientation: landscape) {
+  body.club-mode .club.is-game .hud-acts {
+    border-image: none;
+    filter: none;
+    box-shadow: none;
+  }
+}
+/* Celular acostado: no hay altura para columnas largas */
+@media (max-height: 500px) and (orientation: landscape) {
+  /* Las acciones del lugar van en fila, a la izquierda de los botones */
+  body.club-mode .club.is-game .hud-acts {
+    position: absolute;
+    right: calc(100% + 8px);
+    bottom: 0;
+    flex-direction: row-reverse;
+  }
+  /* El menú de la granja se abre en dos columnas */
+  body.club-mode .fm2-dock.is-open {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    justify-items: end;
+    gap: 6px;
+  }
+  body.club-mode .fm2-dock.is-open .fm2-dock__tog {
+    grid-column: 2;
+  }
+  body.club-mode .fm2-dock.is-open .fm2-dock__b:not(.fm2-dock__tog) {
+    min-width: 160px;
+  }
+}
+/* En la mina los botones de pelea van abajo a la derecha: los nuestros, a su izquierda */
+@media (max-width: 700px) {
+  body.club-mode .club.is-game .ht:has(.mn-actions) .hud-bar {
+    right: calc(74px + env(safe-area-inset-right));
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  body.club-mode .club.is-game .ht:has(.mn-actions) .hud-bar {
+    right: calc(124px + env(safe-area-inset-right));
+  }
+}
+
+/* ═════════════ aventurero: vida, estamina, barra rápida, grupo, intercambio ═════════════ */
+.rp-vit { display: grid; gap: 2px; width: 150px; margin-top: 3px; }
+.rp-vit.is-compact { width: 100%; gap: 1px; }
+.rp-bar {
+  position: relative;
+  display: block;
+  height: 10px;
+  border: 1px solid #120c07;
+  background: #2a1a10;
+  box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.45);
+}
+.rp-vit.is-compact .rp-bar { height: 6px; }
+.rp-bar i { position: absolute; inset: 0 auto 0 0; transition: width 0.25s linear; }
+.rp-bar.is-hp i { background: linear-gradient(180deg, #f07a62 0 35%, #c8402c 35% 80%, #8e2a1e 80%); }
+.rp-bar.is-sp i { background: linear-gradient(180deg, #f6d36a 0 35%, #d89a2a 35% 80%, #9a6418 80%); }
+.rp-bar.is-low.is-hp i { animation: rp-blink 0.8s steps(2) infinite; }
+.rp-bar em {
+  position: absolute;
+  inset: -2px 0 0;
+  color: #fff6dc;
+  font-size: 9px;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 12px;
+  text-align: center;
+  text-shadow: 1px 1px 0 #000, -1px 1px 0 #000, 1px -1px 0 #000, -1px -1px 0 #000;
+}
+@keyframes rp-blink { 50% { filter: brightness(1.5); } }
+.rp-sheet .rp-vit { width: 100%; }
+.rp-sheet .rp-bar { height: 14px; }
+.rp-sheet .rp-bar em { font-size: 10px; line-height: 14px; }
+
+/* barra rápida */
+.rp-qb {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  z-index: 8;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 2px solid #120c07;
+  background: linear-gradient(180deg, rgba(58, 38, 24, 0.92), rgba(30, 20, 12, 0.92));
+  box-shadow: inset 0 0 0 1px #c9a874, 0 4px 0 rgba(0, 0, 0, 0.35);
+  transform: translateX(-50%);
+}
+.ht:has(.kl-hud) .rp-qb { left: auto; right: 74px; transform: none; }
+.rp-qb__s {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 2px solid #8a6a3a;
+  outline: 2px solid #120c07;
+  outline-offset: -1px;
+  background: radial-gradient(circle at 50% 40%, #6b5038, #3a2616 75%);
+  color: #f1e3c2;
+  cursor: pointer;
+}
+.rp-qb__s:hover { filter: brightness(1.15); }
+.rp-qb__s.is-empty { background: #2e1e12; border-color: #3a2616; }
+.rp-qb__s.is-empty .rp-qb__i { opacity: 0.35; font-size: 18px; }
+.rp-qb__s.is-out .rp-qb__i { opacity: 0.35; filter: grayscale(1); }
+.rp-qb__i { font-size: 24px; line-height: 1; }
+.rp-qb__n {
+  position: absolute;
+  right: 2px;
+  bottom: 0;
+  font-size: 11px;
+  text-shadow: 1px 1px 0 #000, -1px 1px 0 #000, 1px -1px 0 #000, -1px -1px 0 #000;
+}
+.rp-qb kbd {
+  position: absolute;
+  left: 2px;
+  top: 1px;
+  padding: 0 2px;
+  border: 0;
+  background: rgba(18, 12, 7, 0.75);
+  color: #f6d36a;
+  font-size: 9px;
+  line-height: 11px;
+}
+.rp-qb.is-phone { left: auto; right: calc(8px + env(safe-area-inset-right)); bottom: 150px; transform: none; flex-direction: column-reverse; }
+.rp-qb.is-phone .rp-qb__s,
+.rp-qb__tog { width: 40px; height: 40px; }
+.rp-qb__tog {
+  padding: 0;
+  border: 2px solid #8a6a3a;
+  background: #3a2616;
+  font-size: 20px;
+  cursor: pointer;
+}
+.rp-qb.is-phone.is-open .rp-qb__tog { border-color: #f6d36a; }
+
+/* peticiones (grupo, intercambio) */
+.rp-asks {
+  position: absolute;
+  top: 96px;
+  left: 50%;
+  z-index: 30;
+  display: grid;
+  gap: 6px;
+  transform: translateX(-50%);
+}
+.rp-ask {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 2px solid #120c07;
+  background: linear-gradient(180deg, #5a3a22, #2a1a10);
+  box-shadow: inset 0 0 0 1px #c9a874, 0 4px 0 rgba(0, 0, 0, 0.4);
+  color: #f1e3c2;
+  font-size: 13px;
+  animation: rp-pop 0.18s steps(3);
+}
+.rp-ask__i { font-size: 22px; }
+.rp-ask__t b { color: #f6d36a; }
+@keyframes rp-pop { from { transform: translateY(-8px); opacity: 0; } }
+
+/* marcos del grupo */
+.ht:has(.mn-hud) .rp-party { top: 222px; }
+.rp-party {
+  position: absolute;
+  top: 110px;
+  left: 8px;
+  z-index: 9;
+  display: grid;
+  gap: 4px;
+  width: 190px;
+}
+.rp-party__head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 6px;
+  border: 2px solid #120c07;
+  background: rgba(30, 20, 12, 0.88);
+  color: #f1e3c2;
+  font-size: 11px;
+}
+.rp-party__head small { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: 0.75; font-size: 9px; }
+.rp-party__head button,
+.rp-pm__acts button {
+  padding: 0 5px;
+  border: 1px solid #120c07;
+  background: #6b4a2a;
+  color: #f1e3c2;
+  font: inherit;
+  font-size: 10px;
+  cursor: pointer;
+}
+.rp-pm {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  padding: 4px 6px;
+  border: 2px solid #120c07;
+  background: linear-gradient(180deg, rgba(58, 38, 24, 0.9), rgba(30, 20, 12, 0.9));
+  box-shadow: inset 0 0 0 1px #c9a874;
+  color: #f1e3c2;
+  font-size: 11px;
+}
+.rp-pm.is-off { opacity: 0.55; }
+.rp-pm__name { display: flex; align-items: center; gap: 3px; min-width: 0; }
+.rp-pm__name b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rp-pm__name i { font-style: normal; }
+.rp-pm__name em { color: #f6d36a; font-size: 10px; font-style: normal; }
+.rp-pm__where { opacity: 0.7; font-size: 9px; }
+.rp-pm__acts { position: absolute; right: 4px; bottom: 2px; display: none; gap: 2px; }
+.rp-pm:hover .rp-pm__acts { display: flex; }
+
+/* inventario: emojis grandes en las casillas */
+.rp-emo { font-size: 30px; line-height: 1; }
+.rp-emo.is-big { font-size: 64px; }
+.iv-slot .mn-wico { image-rendering: pixelated; }
+.iv-slot.is-locked { opacity: 0.4; }
+.iv-slot__key {
+  position: absolute;
+  left: 2px;
+  top: 1px;
+  padding: 0 2px;
+  background: rgba(18, 12, 7, 0.8);
+  color: #f6d36a;
+  font-size: 9px;
+  font-style: normal;
+  font-weight: 800;
+}
+.iv-slot__tag.is-on { background: #4f8a2e; color: #fff6dc; }
+.iv-act.is-alt { background: linear-gradient(180deg, #a07a4a, #6b4a2a); }
+.iv-act.is-danger { background: linear-gradient(180deg, #d0604a, #8e2a1e); }
+.rp-desc { margin: 0; font-size: 12px; line-height: 1.35; text-align: center; }
+.rp-warn { margin: 0; color: #a8301e; font-size: 12px; font-weight: 800; }
+.rp-qbset { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: center; font-size: 11px; }
+.rp-qbset button {
+  width: 28px;
+  height: 26px;
+  border: 2px solid #1a1420;
+  background: #e9d6ae;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+.rp-qbset button.is-on { background: #f6d36a; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.25); }
+.rp-shop { display: grid; gap: 4px; overflow-y: auto; max-height: min(56vh, 520px); }
+.rp-shop__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border: 2px solid rgba(58, 36, 20, 0.45);
+  background: rgba(255, 250, 235, 0.55);
+}
+.rp-shop__row .rp-emo { width: 36px; text-align: center; }
+.rp-shop__t { display: grid; flex: 1; min-width: 0; }
+.rp-shop__t small { opacity: 0.8; font-size: 11px; }
+
+/* ficha de personaje */
+.rp-sheet { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 12px; min-height: 0; }
+.rp-doll { display: flex; flex-direction: column; gap: 8px; }
+.rp-doll__who { display: grid; text-align: center; }
+.rp-doll__who b { font-family: var(--display); font-size: 17px; }
+.rp-doll__who small { opacity: 0.8; }
+.rp-doll__fig {
+  position: relative;
+  height: 230px;
+  border: 4px solid #3a2616;
+  outline: 2px solid #1a1008;
+  background: radial-gradient(ellipse at 50% 62%, #8a6a46, #4a3220 70%);
+}
+.rp-doll__av { position: absolute; left: 50%; top: 30px; width: 150px; height: 170px; transform: translateX(-50%); image-rendering: pixelated; }
+.rp-doll__s {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  border: 3px solid #8a6a3a;
+  outline: 2px solid #1a1008;
+  outline-offset: -1px;
+  background: radial-gradient(circle at 50% 40%, #6b5038, #3a2616 75%);
+  color: #f1e3c2;
+  cursor: pointer;
+}
+.rp-doll__s small { font-size: 9px; opacity: 0.6; }
+.rp-doll__s .rp-emo { font-size: 26px; }
+.rp-doll__s.is-empty { background: #2e1e12; }
+.rp-doll__s.is-sel { border-color: #f6d36a; box-shadow: 0 0 0 2px #f6d36a; }
+.rp-doll__s:hover { filter: brightness(1.15); }
+.rp-doll__s.is-weapon { left: 8px; top: 10px; }
+.rp-doll__s.is-armor { right: 8px; top: 10px; }
+.rp-doll__s.is-ring0 { left: 8px; top: 88px; }
+.rp-doll__s.is-ring1 { right: 8px; top: 88px; }
+.rp-doll__s.is-boots { right: 8px; bottom: 10px; }
+.rp-doll__s.is-pick { left: 8px; bottom: 10px; cursor: default; border-color: #5a4a3a; }
+.rp-doll__btns { display: flex; gap: 6px; }
+.rp-doll__btns .iv-act { padding: 6px; font-size: 12px; }
+.rp-pickl { display: grid; gap: 4px; max-height: 210px; overflow-y: auto; }
+.rp-pickl__o {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border: 2px solid #1a1420;
+  background: #f2e8cc;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.rp-pickl__o span { display: grid; min-width: 0; }
+.rp-pickl__o small { opacity: 0.75; font-size: 11px; }
+.rp-pickl__o .rp-emo { font-size: 24px; }
+.rp-pickl__o.is-on { background: #f6d36a; }
+.rp-pickl__o.is-off { background: #e2c9b0; }
+.rp-pickl__o:disabled { opacity: 0.5; cursor: default; }
+.rp-info { display: flex; flex-direction: column; gap: 6px; min-height: 0; overflow-y: auto; }
+.rp-sum { grid-template-columns: repeat(3, 1fr); }
+.rp-rec { margin-top: 6px; }
+.rp-goals { display: grid; gap: 4px; }
+.rp-goal { display: flex; align-items: center; gap: 8px; padding: 4px 8px; border: 2px solid rgba(58, 36, 20, 0.45); background: rgba(255, 250, 235, 0.5); }
+.rp-goal.is-ready { border-color: #d0a02a; background: #fff2c0; }
+.rp-goal.is-done { opacity: 0.7; }
+.rp-goal__t { display: grid; flex: 1; min-width: 0; gap: 2px; }
+.rp-goal__t small { font-size: 11px; opacity: 0.8; }
+.rp-goal .rp-emo { font-size: 24px; width: 30px; text-align: center; }
+
+/* intercambio */
+.rp-tr { display: flex; flex-direction: column; gap: 6px; }
+.rp-tr__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.rp-tr__side { padding: 6px; border: 3px solid rgba(58, 36, 20, 0.45); background: rgba(255, 250, 235, 0.35); }
+.rp-tr__side.is-ok { border-color: #4f8a2e; background: rgba(160, 220, 120, 0.3); }
+.rp-tr__grid, .rp-tr__bag { --slot: 48px; max-height: 160px; justify-content: start; }
+.rp-tr__coins { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 14px; }
+.rp-tr__coins input { width: 110px; padding: 4px 6px; border: 2px solid #1a1420; font: inherit; }
+.rp-tr__bal { opacity: 0.75; font-size: 11px; }
+.rp-ok { margin-left: 6px; padding: 0 6px; background: #4f8a2e; color: #fff6dc; font-size: 11px; font-style: normal; }
+
+@media (max-width: 720px) {
+  .rp-sheet { grid-template-columns: minmax(0, 1fr); }
+  .rp-party { top: 62px; width: 150px; }
+  .ht:has(.mn-hud) .rp-party { top: 176px; }
+  .rp-pm__where { display: none; }
+  .rp-vit { width: 110px; }
+  .rp-tr__cols { grid-template-columns: minmax(0, 1fr); }
+  .rp-asks { top: 70px; width: calc(100% - 16px); }
+  .rp-ask { flex-wrap: wrap; }
+}
+.rp-tr__none { grid-column: 1 / -1; padding: 6px; text-align: left; }
+.rp-qbset small { width: 100%; text-align: center; }
+
+/* comparar equipo (cartelito al pasar el ratón y en el detalle) */
+.rp-tip {
+  position: fixed;
+  z-index: 9999;
+  display: grid;
+  gap: 4px;
+  width: 250px;
+  padding: 8px 10px;
+  border: 2px solid #120c07;
+  background: linear-gradient(180deg, #3a2616, #1e140c);
+  box-shadow: inset 0 0 0 1px #c9a874, 0 6px 0 rgba(0, 0, 0, 0.4);
+  color: #f1e3c2;
+  font-size: 12px;
+  pointer-events: none;
+}
+.rp-tip__name { color: #f6d36a; font-family: var(--display); font-size: 14px; }
+.rp-tip .rp-warn { color: #ff8a70; }
+.rp-cmp { display: grid; gap: 3px; width: 100%; }
+.rp-cmp table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.rp-cmp th { padding: 1px 4px 1px 0; font-weight: 400; text-align: left; opacity: 0.85; }
+.rp-cmp td { padding: 1px 0 1px 6px; font-weight: 800; text-align: right; white-space: nowrap; }
+.rp-cmp__d { font-size: 11px; }
+.rp-cmp tr.is-up .rp-cmp__d { color: #3f8a2a; }
+.rp-cmp tr.is-down .rp-cmp__d { color: #b8301e; }
+.rp-tip .rp-cmp tr.is-up .rp-cmp__d { color: #8ae05a; }
+.rp-tip .rp-cmp tr.is-down .rp-cmp__d { color: #ff7a5a; }
+.rp-cmp__type { opacity: 0.8; font-size: 11px; }
+.rp-cmp__sum { padding: 2px 6px; border: 1px solid rgba(0, 0, 0, 0.3); text-align: center; font-weight: 800; }
+.rp-cmp__sum.is-up { background: rgba(90, 170, 60, 0.3); }
+.rp-cmp__sum.is-down { background: rgba(200, 60, 40, 0.25); }
+.iv-info .rp-cmp { padding: 4px 6px; border: 2px solid rgba(58, 36, 20, 0.4); background: rgba(255, 250, 235, 0.5); }
+
+/* gemas engarzadas y rareza en la lista de equipo */
+.rp-sock { display: grid; gap: 4px; width: 100%; padding: 4px 6px; border: 2px solid rgba(58, 36, 20, 0.4); background: rgba(255, 250, 235, 0.5); font-size: 12px; }
+.rp-sock__list { display: flex; flex-wrap: wrap; gap: 4px; }
+.rp-sock__list button { width: 32px; height: 32px; padding: 0; border: 2px solid #1a1420; background: radial-gradient(circle at 50% 40%, #6b5038, #3a2616 75%); font-size: 18px; cursor: pointer; }
+.rp-sock__list button.is-off { background: #e2c9b0; color: #8e2a1e; font-weight: 800; }
+.rp-pickl__o { border-left: 6px solid var(--rar, #1a1420); }
+/* Mejorar la rareza (botín de las tierras salvajes) */
+.rp-upq { display: grid; gap: 4px; width: 100%; padding: 4px 6px; border: 2px solid rgba(58, 36, 20, 0.4); background: rgba(255, 250, 235, 0.5); font-size: 12px; }
+.rp-upq .iv-rar { display: inline; padding: 0 4px; }
+.rp-upq .iv-act { width: 100%; }
+.rp-craft__q { font-weight: 800; font-size: 11px; }
+/* Tierras salvajes: solo el botón de atacar (y las habilidades) */
+.mn-actions.is-wild { gap: 0; }
+.rp-title.is-locked { opacity: 0.5; filter: grayscale(0.6); }
+
+/* ═════════════ comunidad (amigos, gremio) y mercado ═════════════ */
+.sc { display: flex; flex-direction: column; gap: 6px; min-height: 0; }
+.sc-body { display: flex; flex-direction: column; gap: 4px; max-height: min(62vh, 560px); overflow-y: auto; padding-right: 2px; }
+.sc-add, .sc-create { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.sc-create { flex-direction: column; align-items: stretch; padding: 6px; border: 2px solid rgba(58, 36, 20, 0.45); background: rgba(255, 250, 235, 0.45); }
+.sc-add input, .sc-create input, .sc-motd input, .mk-sell input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 2px solid #1a1420;
+  background: #fffaf0;
+  font: inherit;
+}
+.sc-row, .mk-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border: 2px solid rgba(58, 36, 20, 0.35);
+  background: rgba(255, 250, 235, 0.55);
+}
+.sc-row.is-off { opacity: 0.6; }
+.sc-row__t { display: grid; flex: 1; min-width: 0; }
+.sc-row__t b, .sc-row__t small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sc-row__t small { opacity: 0.75; font-size: 11px; }
+.sc-row .cas-btn, .mk-row .cas-btn { padding: 4px 8px; font-size: 12px; }
+.sc-dot { width: 10px; height: 10px; border: 2px solid #1a1420; background: #8a8478; }
+.sc-dot.is-on { background: #5fb83a; }
+.sc-del { color: #8e2a1e; }
+.sc-rank { width: 22px; text-align: center; font-family: var(--display); }
+.sc-ghead { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 2px solid #1a1420; background: linear-gradient(180deg, #5a3a22, #3a2616); color: #f2e8cc; }
+.sc-ghead .mn-prog { margin-top: 3px; }
+.sc-gtag { padding: 4px 6px; border: 2px solid #120c07; background: #f6d36a; color: #3a2616; font-family: var(--display); font-size: 16px; }
+.sc-motd { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-style: italic; font-size: 13px; }
+.sc-motd p { flex: 1; margin: 0; }
+.sc-motd form { display: flex; flex: 1; gap: 6px; }
+.sc-chat { display: flex; flex-direction: column; gap: 2px; max-height: 140px; overflow-y: auto; padding: 4px 6px; border: 2px solid rgba(58, 36, 20, 0.45); background: rgba(30, 20, 12, 0.85); color: #f2e8cc; font-size: 12px; }
+.sc-chat p { margin: 0; }
+.sc-chat b { color: #f6d36a; }
+.sc-sel { padding: 3px; border: 2px solid #1a1420; background: #f2e8cc; font: inherit; font-size: 11px; }
+.sc-leave { align-self: flex-start; margin-top: 6px; color: #8e2a1e; }
+.mk-row .rp-emo { width: 34px; font-size: 26px; text-align: center; }
+.mk-bag { max-height: 200px; }
+.mk-sell { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 6px; border: 2px solid #1a1420; background: rgba(255, 250, 235, 0.6); }
+.mk-sell > b, .mk-sell > small, .mk-sell > button { grid-column: 1 / -1; }
+.mk-sell label { display: grid; gap: 2px; font-size: 12px; }
+.hud-feed p.is-pm b, .ht-log .is-pm b { color: #d8a8f0; }
+.hud-feed p.is-pm { color: #ecd8f6; }
+.hud-feed p.is-guild b { color: #8ad8a0; }
+.hud-feed p.is-guild { color: #d8f0dc; }
+.ht-log .is-pm { color: #6a2e8a; } .ht-log .is-guild { color: #2e6a3a; }
+.rp-craft__g { display: grid; gap: 4px; }
+.rp-craft__need { display: flex; flex-wrap: wrap; gap: 2px 8px; }
+.rp-craft__need .is-have { color: #3f7a2a; }
+.rp-craft__need .is-miss { color: #a8301e; }
+.rp-craft.is-ok { border-color: #5f9a3a; }
+.rp-pet { width: 44px; height: 38px; object-fit: contain; image-rendering: pixelated; }
+.sc-row.is-me { border-color: #d0a02a; background: #fff2c0; }
+.rp-share { display: flex; align-items: center; gap: 8px; }
+.rp-share .iv-act { padding: 6px; font-size: 12px; }
+/* tutorial */
+.rp-tut {
+  position: absolute;
+  right: 8px;
+  bottom: 74px;
+  z-index: 9;
+  display: grid;
+  gap: 4px;
+  width: 250px;
+  padding: 8px 10px;
+  border: 2px solid #120c07;
+  background: linear-gradient(180deg, rgba(58, 38, 24, 0.94), rgba(30, 20, 12, 0.94));
+  box-shadow: inset 0 0 0 1px #c9a874, 0 4px 0 rgba(0, 0, 0, 0.35);
+  color: #f1e3c2;
+  font-size: 12px;
+}
+.rp-tut.is-min { width: auto; }
+.rp-tut__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #f6d36a; }
+.rp-tut__head button { width: 22px; height: 20px; padding: 0; border: 1px solid #120c07; background: #6b4a2a; color: #f1e3c2; font: inherit; cursor: pointer; }
+.rp-tut__t { margin: 0; font-size: 14px; font-weight: 800; }
+.rp-tut small { opacity: 0.85; }
+.rp-tut__bar { display: flex; gap: 2px; }
+.rp-tut__bar i { flex: 1; height: 6px; border: 1px solid #120c07; background: #2a1a10; }
+.rp-tut__bar i.is-on { background: #6fb83a; }
+.rp-tut__bar i.is-cur { background: #f6c84a; }
+.rp-tut__pay { color: #f6d36a; }
+.rp-tut .ht-link { justify-self: start; color: #e0c890; font-size: 11px; }
+.sc-ref { display: grid; gap: 4px; padding: 6px 8px; border: 2px solid #d0a02a; background: #fff2c0; }
+.sc-ref small { font-size: 11px; }
+@media (max-width: 720px) {
+  .rp-tut { bottom: auto; top: 62px; right: 8px; width: 200px; }
+}
+.rp-ev {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  z-index: 9;
+  display: grid;
+  gap: 2px;
+  max-width: min(420px, 70vw);
+  padding: 4px 10px;
+  border: 2px solid #120c07;
+  background: linear-gradient(180deg, #5a3a22, #3a2616);
+  box-shadow: inset 0 0 0 1px #c9a874;
+  color: #f6d36a;
+  font: inherit;
+  font-size: 12px;
+  transform: translateX(-50%);
+  cursor: pointer;
+}
+.rp-ev.is-fest { background: linear-gradient(180deg, #7a3a2a, #4a1e16); }
+.rp-ev small { color: #f1e3c2; font-size: 11px; }
+@media (max-width: 720px) { .rp-ev { top: 4px; font-size: 10px; } }
+/* jefe de mundo */
+.rp-wb {
+  position: absolute;
+  top: 40px;
+  left: 50%;
+  z-index: 10;
+  display: grid;
+  gap: 4px;
+  width: min(460px, 86vw);
+  padding: 6px 10px;
+  border: 2px solid #120c07;
+  background: linear-gradient(180deg, rgba(74, 30, 22, 0.95), rgba(36, 16, 12, 0.95));
+  box-shadow: inset 0 0 0 1px #c9a874, 0 4px 0 rgba(0, 0, 0, 0.4);
+  color: #f1e3c2;
+  transform: translateX(-50%);
+}
+.rp-wb.is-dead { background: linear-gradient(180deg, rgba(40, 70, 30, 0.95), rgba(20, 36, 14, 0.95)); }
+.rp-wb__head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.rp-wb__head b { color: #f6d36a; font-size: 14px; }
+.rp-wb__head small { opacity: 0.85; font-size: 11px; }
+.rp-wb__hp { height: 14px; }
+.rp-wb__hp em { font-size: 10px; line-height: 14px; }
+.rp-wb__acts { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.rp-wb__acts .cas-btn { padding: 4px 10px; font-size: 12px; }
+.rp-wb__top { flex: 1; min-width: 0; opacity: 0.85; font-size: 11px; }
+@media (max-width: 720px) { .rp-wb { top: 26px; } }
+@media (max-width: 720px) {
+  .rp-wb { top: auto; bottom: 205px; width: calc(100vw - 16px); }
+  .rp-tut { top: 62px; right: auto; left: 8px; width: auto; max-width: 230px; }
+  .rp-tut:not(.is-min) { width: 230px; }
+}
+.rp-wb__where { margin-top: -2px; opacity: 0.8; font-size: 11px; }
+/* Celular acostado: el jefe de mundo más angosto (no tapa el cuadro de la granja o la mina) */
+@media (max-height: 500px) and (orientation: landscape) {
+  .rp-wb { width: min(370px, 46vw); }
+}

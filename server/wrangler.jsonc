@@ -1,0 +1,27 @@
+// Servidor de Zedria Online. Se publica con:  npx wrangler deploy   (desde esta carpeta)
+//
+// TRASPASO DE DATOS (una sola vez): el mundo (clase Hotel) vive hoy en el
+// Worker viejo «album-login». Cloudflare lo traspasa a este Worker con todo lo
+// guardado. Ver ../TRASPASO.md: aquí se declara que ESPERA recibirlo.
+// Cuando termine el traspaso (paso 4) se cambia a "state": "live" y se
+// agrega el binding HOTEL.
+{
+  "name": "zedria-online",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-06-01",
+  // Conserva las variables y secretos que pongas en el panel de Cloudflare
+  "keep_vars": true,
+  "vars": {
+    // La página del juego (separa con comas si hay más de una)
+    "ALLOWED_ORIGIN": "https://zetadreing.github.io",
+    "TWITCH_CLIENT_ID": "q7npvce231nsta9pcm0eeql9zh0oui"
+  },
+  "exports": {
+    "Hotel": {
+      "type": "durable-object",
+      "state": "expecting-transfer",
+      "storage": "sqlite",
+      "transfer_from": "album-login"
+    }
+  }
+}

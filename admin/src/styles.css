@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Zedria Admin: colores tierra de pergamino y piedra (sin neón) */
+:root {
+  --c-bg: 27 22 34;
+  --c-surface: 38 31 46;
+  --c-border: 72 60 82;
+  --c-text: 236 226 206;
+  --c-muted: 168 156 140;
+  --c-primary: 176 116 52;
+  --c-success: 104 156 82;
+  --c-warning: 214 160 64;
+  --c-danger: 176 64 56;
+  color-scheme: dark;
+}
+
+html,
+body {
+  margin: 0;
+  background: rgb(var(--c-bg));
+  color: rgb(var(--c-text));
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 14px;
+}
+
+.scrap-input {
+  border-radius: 0;
+}
+
+input,
+select {
+  border-radius: 0 !important;
+}
+
+.zo-card {
+  background: rgb(var(--c-surface));
+  border: 2px solid rgb(var(--c-border));
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+  padding: 16px;
+}
+
+.zo-btn {
+  padding: 8px 14px;
+  font-weight: 600;
+  font-size: 12px;
+  border: 2px solid rgba(0, 0, 0, 0.45);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.25);
+}
+
+.zo-btn:disabled {
+  opacity: 0.4;
+}
+
+.zo-field {
+  background: rgb(var(--c-bg));
+  border: 2px solid rgb(var(--c-border));
+  padding: 6px 8px;
+  color: rgb(var(--c-text));
+  outline: none;
+}
+
+.zo-field:focus {
+  border-color: rgb(var(--c-primary));
+}
+
+/* Logo en pixel: un escudo con la Z */
+.zo-logo {
+  image-rendering: pixelated;
+}

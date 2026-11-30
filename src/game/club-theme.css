@@ -1,0 +1,1115 @@
+/* ════════════════════ Zedria Online · tema de pergamino antiguo ════════════════════
+   Pergaminos viejos (bordes rasgados y quemados, manchas, fibras) con tinta y
+   listones de color, sobre una mesa de cuero oscuro. Las texturas vienen de
+   club-paper.css (tools/club-paper.py). Se carga después de hotel.css y lo pisa:
+   todo va dentro de body.club-mode. */
+
+body.club-mode {
+  --paper: #e6d1a6;
+  --paper-hi: #f1e3c2;
+  --paper-2: #dcc396;
+  --paper-3: #c9ab78;
+  --ink: #3a2414;
+  --ink-2: #6a4a30;
+  --ink-3: #9a7a58;
+  --line: rgba(58, 36, 20, 0.25);
+  --rib-red: #b8402f;
+  --rib-green: #5c8a3c;
+  --rib-gold: #d9a23a;
+  --white: #efe0bd;
+  --surface: #e6d1a6;
+  --bg: #2c231d;
+  --bg-2: #362b24;
+  --cyan: #d9a23a;
+  --cyan-2: #2f7f7a;
+  --club-accent: #d9a23a;
+  --club-accent-ink: #3a2414;
+  --shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 3px 0 rgba(42, 26, 14, 0.4);
+  --inset: inset 0 2px 0 rgba(58, 36, 20, 0.15);
+  /* Manchas grandes: degradados que se estiran con cada pieza (nunca se repiten) */
+  --stain-sheet: radial-gradient(45% 32% at 18% 20%, rgba(255, 250, 232, 0.5), transparent 70%), radial-gradient(36% 28% at 74% 28%, rgba(160, 110, 50, 0.13), transparent 72%), radial-gradient(30% 38% at 28% 74%, rgba(150, 100, 45, 0.15), transparent 70%), radial-gradient(48% 30% at 86% 86%, rgba(140, 90, 40, 0.13), transparent 70%), radial-gradient(22% 18% at 58% 54%, rgba(170, 120, 60, 0.09), transparent 70%), radial-gradient(30% 22% at 50% 4%, rgba(255, 252, 238, 0.35), transparent 70%);
+  --stain-slot: radial-gradient(70% 55% at 24% 22%, rgba(255, 250, 232, 0.45), transparent 70%), radial-gradient(55% 65% at 82% 84%, rgba(150, 100, 45, 0.16), transparent 70%);
+  --stain-slot2: radial-gradient(65% 60% at 78% 20%, rgba(255, 250, 232, 0.4), transparent 70%), radial-gradient(60% 55% at 16% 86%, rgba(150, 100, 45, 0.15), transparent 70%), radial-gradient(25% 30% at 55% 50%, rgba(160, 110, 50, 0.07), transparent 70%);
+  --stain-strip: radial-gradient(18% 70% at 8% 40%, rgba(150, 100, 45, 0.16), transparent 70%), radial-gradient(25% 80% at 38% 30%, rgba(255, 250, 232, 0.4), transparent 70%), radial-gradient(16% 90% at 66% 70%, rgba(150, 100, 45, 0.14), transparent 70%), radial-gradient(22% 70% at 92% 40%, rgba(255, 250, 232, 0.3), transparent 70%);
+  --paper-fill: #e9d6ae;
+  --hollow: linear-gradient(180deg, rgba(110, 70, 30, 0.2), rgba(110, 70, 30, 0.06) 45%), var(--tx-grain);
+  color-scheme: light;
+  background: radial-gradient(130% 100% at 50% 40%, transparent 50%, rgba(0, 0, 0, 0.55)), var(--tx-desk), #2c231d;
+  background-size: auto, 256px 256px, auto;
+  background-attachment: fixed;
+}
+
+body.club-mode .club {
+  color: var(--paper-hi);
+}
+
+/* ═════ las tres piezas de papel ═════ */
+
+/* 1 · Pergamino grande: paneles y hojas */
+body.club-mode .ui-sheet,
+body.club-mode .cas-panel,
+body.club-mode .bd,
+body.club-mode .ht-edit,
+body.club-mode .ht-card,
+body.club-mode .ht-gate,
+body.club-mode .ht-picker {
+  border: 8px solid transparent;
+  border-radius: 0;
+  border-image: var(--tx-sheet) 48 / 24px round;
+  background: var(--stain-sheet), var(--tx-grain) 0 0 / 256px 256px, var(--paper-fill);
+  background-clip: padding-box;
+  color: var(--ink);
+  box-shadow: none;
+  filter: drop-shadow(0 6px 0 rgba(0, 0, 0, 0.35)) drop-shadow(0 14px 18px rgba(0, 0, 0, 0.35));
+}
+
+/* 2 · Papelito: botones, casillas, etiquetas */
+body.club-mode .btn,
+body.club-mode .cas-btn,
+body.club-mode .ht-primary,
+body.club-mode .ht-edit button,
+body.club-mode .ht-item button,
+body.club-mode .ht-card__acts button,
+body.club-mode .cas-quick button,
+body.club-mode .fm-quick button,
+body.club-mode .club-bar__me,
+body.club-mode .club-bar__switch,
+body.club-mode .ht-chat button,
+body.club-mode .ht-wallet,
+body.club-mode .ht-daily,
+body.club-mode .ht-sound,
+body.club-mode .ht-like,
+body.club-mode .cas-x,
+body.club-mode .mn-act,
+body.club-mode .ht-wardrobe__preview button,
+body.club-mode .ht-item,
+body.club-mode .fs-item,
+body.club-mode .mn-item,
+body.club-mode .bd-item,
+body.club-mode .ht-roomrow,
+body.club-mode .fs-dexcell,
+body.club-mode .fs-card,
+body.club-mode .fs-bagrow,
+body.club-mode .fm-plots button,
+body.club-mode .fm-groups button,
+body.club-mode .fm-bundle,
+body.club-mode .fm-pick button,
+body.club-mode .fm-qty button,
+body.club-mode .mn-skill,
+body.club-mode .mn-geodes span,
+body.club-mode .mn-dex span,
+body.club-mode .ht-wear__opt,
+body.club-mode .ht-gestures button,
+body.club-mode .ht-pending__row button,
+body.club-mode .bd button,
+body.club-mode .mn-floor,
+body.club-mode .bd-ctx,
+body.club-mode .fs-tip,
+body.club-mode .fs-owed,
+body.club-mode .fs-result,
+body.club-mode .fm-reqs span,
+body.club-mode .bd-help,
+body.club-mode .ht-gestures {
+  border: 4px solid transparent;
+  border-image: var(--tx-slot) 24 / 11px round;
+  border-radius: 0;
+  background: var(--stain-slot), var(--tx-grain) 0 0 / 256px 256px, var(--paper-fill);
+  background-clip: padding-box;
+  color: var(--ink);
+  box-shadow: none;
+  text-shadow: none;
+  filter: drop-shadow(0 3px 0 rgba(42, 24, 12, 0.55));
+}
+
+/* 3 · Tira larga de pergamino: barra de abajo y herramientas de la granja */
+body.club-mode .ht-dock,
+body.club-mode .fm-tools {
+  border: 7px solid transparent;
+  border-image: var(--tx-strip) 40 / 20px round;
+  border-radius: 0;
+  background: var(--stain-strip), var(--tx-grain) 0 0 / 256px 256px, var(--paper-fill);
+  background-clip: padding-box;
+  box-shadow: none;
+  filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.45)) drop-shadow(0 10px 14px rgba(0, 0, 0, 0.3));
+}
+
+/* ═════ botones ═════ */
+
+body.club-mode .btn,
+body.club-mode .cas-btn,
+body.club-mode .ht-primary,
+body.club-mode .ht-edit button,
+body.club-mode .ht-item button,
+body.club-mode .ht-card__acts button,
+body.club-mode .cas-quick button,
+body.club-mode .fm-quick button,
+body.club-mode .club-bar__me,
+body.club-mode .club-bar__switch,
+body.club-mode .ht-chat button,
+body.club-mode .ht-wardrobe__preview button {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  transition: transform 0.08s, filter 0.12s;
+}
+body.club-mode .btn:hover:not(:disabled),
+body.club-mode .cas-btn:hover:not(:disabled),
+body.club-mode .ht-primary:hover:not(:disabled),
+body.club-mode .ht-edit button:hover,
+body.club-mode .ht-item button:hover,
+body.club-mode .fm-quick button:hover,
+body.club-mode .cas-quick button:hover,
+body.club-mode .club-bar__me:hover,
+body.club-mode .club-bar__switch:hover,
+body.club-mode .ht-chat button:hover,
+body.club-mode .ht-roomrow:hover,
+body.club-mode .bd-item:hover,
+body.club-mode .mn-act:hover {
+  filter: drop-shadow(0 3px 0 rgba(42, 24, 12, 0.55)) brightness(1.06);
+}
+body.club-mode .btn:active:not(:disabled),
+body.club-mode .cas-btn:not(:disabled):active,
+body.club-mode .ht-primary:active:not(:disabled),
+body.club-mode .ht-edit button:active,
+body.club-mode .ht-item button:active,
+body.club-mode .fm-quick button:active,
+body.club-mode .cas-quick button:active,
+body.club-mode .ht-chat button:active,
+body.club-mode .mn-act:active,
+body.club-mode .cas-x:active {
+  transform: translateY(2px);
+  filter: drop-shadow(0 1px 0 rgba(42, 24, 12, 0.55));
+}
+
+/* Principal: listón verde pintado; peligro: rojo (estos sí van de color) */
+body.club-mode .btn--main,
+body.club-mode .cas-btn.is-main,
+body.club-mode .ht-primary,
+body.club-mode .ht-edit button.is-main,
+body.club-mode .ht-item button.is-main,
+body.club-mode .fm-quick button.is-main,
+body.club-mode .ht-chat button[type="submit"] {
+  border: 2px solid var(--ink);
+  border-image: none;
+  border-radius: 5px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(0, 0, 0, 0.12)), var(--tx-grain), #5c8a3c;
+  background-blend-mode: normal, multiply, normal;
+  color: #fff6dc;
+  text-shadow: 0 1px 0 rgba(30, 45, 15, 0.7);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.25), inset 0 -3px 0 rgba(0, 0, 0, 0.18);
+}
+body.club-mode .btn--danger,
+body.club-mode .btn--attack,
+body.club-mode .ht-card__acts button.is-danger,
+body.club-mode .ht-edit__done {
+  border: 2px solid var(--ink) !important;
+  border-image: none !important;
+  border-radius: 5px !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(0, 0, 0, 0.12)), var(--tx-grain), #b8402f !important;
+  background-blend-mode: normal, multiply, normal !important;
+  color: #fff6dc !important;
+  text-shadow: 0 1px 0 rgba(70, 20, 10, 0.7);
+  box-shadow: inset 0 2px 0 rgba(255, 220, 200, 0.25), inset 0 -3px 0 rgba(0, 0, 0, 0.18);
+}
+body.club-mode .btn:disabled,
+body.club-mode .cas-btn:disabled,
+body.club-mode .ht-primary:disabled,
+body.club-mode .ht-chat button:disabled {
+  opacity: 0.75;
+  filter: grayscale(0.65) drop-shadow(0 2px 0 rgba(42, 24, 12, 0.45));
+}
+
+/* Seleccionado: el papelito se tiñe de dorado */
+body.club-mode .mn-item.is-on,
+body.club-mode .bd-item.is-on,
+body.club-mode .fs-item.is-owned,
+body.club-mode .bd button.is-on,
+body.club-mode .ht-chat button.is-on {
+  filter: drop-shadow(0 3px 0 rgba(42, 24, 12, 0.55)) sepia(0.35) saturate(1.8) hue-rotate(-8deg) brightness(1.04);
+}
+body.club-mode .fm-bundle.is-done,
+body.club-mode .mn-dex span.is-have,
+body.club-mode .fm-qty button.is-on {
+  filter: drop-shadow(0 3px 0 rgba(42, 24, 12, 0.55)) hue-rotate(45deg) saturate(1.3);
+}
+body.club-mode .ht-like.is-on {
+  filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.45)) hue-rotate(-40deg) saturate(1.6);
+}
+body.club-mode .fs-dexcell.is-unknown {
+  filter: drop-shadow(0 3px 0 rgba(42, 24, 12, 0.45)) grayscale(0.6) brightness(0.85);
+}
+body.club-mode .fs-result {
+  filter: drop-shadow(0 3px 0 rgba(42, 24, 12, 0.55)) hue-rotate(-18deg) saturate(1.4);
+}
+
+/* ═════ campos de texto: hueco gastado en el papel ═════ */
+body.club-mode .club input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+body.club-mode .club select,
+body.club-mode .club textarea,
+body.club-mode .ui-layer input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+body.club-mode .ui-layer select,
+body.club-mode .ui-layer textarea,
+body.club-mode .fm-input {
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: var(--hollow);
+  color: var(--ink);
+  box-shadow: inset 0 2px 3px rgba(70, 40, 15, 0.3);
+  font-weight: 600;
+}
+body.club-mode .club input::placeholder,
+body.club-mode .ui-layer input::placeholder {
+  color: var(--ink-3);
+}
+body.club-mode .club input:focus,
+body.club-mode .club select:focus,
+body.club-mode .ui-layer input:focus,
+body.club-mode .ui-layer select:focus {
+  outline: 2px solid var(--rib-gold);
+  outline-offset: 1px;
+}
+body.club-mode input[type="checkbox"],
+body.club-mode input[type="radio"],
+body.club-mode input[type="range"] {
+  accent-color: var(--rib-red);
+}
+body.club-mode .club *,
+body.club-mode .ui-layer * {
+  scrollbar-width: thin;
+  scrollbar-color: #8a6440 rgba(58, 36, 20, 0.12);
+}
+
+/* ═════ cabecera ═════ */
+/* Sello de lacre */
+body.club-mode .club-logo__mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 46% 54% 50% 50% / 52% 46% 54% 48%;
+  border: 0;
+  background: radial-gradient(circle at 50% 50%, transparent 52%, rgba(0, 0, 0, 0.25) 54%, transparent 58%), radial-gradient(circle at 35% 30%, #d8584c, #a8302a 55%, #7a1e18);
+  color: #f6d9b4;
+  font-size: 15px;
+  text-shadow: 0 1px 0 #4a120e, 0 -1px 0 rgba(255, 200, 180, 0.3);
+  box-shadow: inset 0 0 0 2px rgba(255, 190, 170, 0.18), 0 3px 0 rgba(0, 0, 0, 0.45), 2px 1px 0 -1px #a8302a, -2px 2px 0 -1px #a8302a;
+}
+body.club-mode .club-logo__name {
+  color: var(--paper-hi);
+  font-size: 24px;
+  text-shadow: 0 2px 0 #160f0a, 0 0 14px rgba(0, 0, 0, 0.5);
+}
+body.club-mode .club-logo__name em {
+  color: var(--rib-gold);
+}
+body.club-mode .club-bar__me,
+body.club-mode .club-bar__switch {
+  padding: 6px 12px;
+  font-size: 14px;
+}
+body.club-mode .club-bar__me img {
+  border: 1.5px solid var(--ink);
+}
+body.club-mode .ht-top__room b {
+  color: var(--paper-hi);
+  text-shadow: 0 2px 0 #160f0a;
+}
+body.club-mode .ht-top__room small {
+  color: #c4ab84;
+}
+body.club-mode .ht-wallet b {
+  color: var(--ink);
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 17px;
+}
+body.club-mode .ht-wallet small {
+  color: var(--ink-2);
+}
+body.club-mode .ht-wallet__pending {
+  border: 1.5px solid var(--ink);
+  background: var(--rib-gold);
+  color: var(--ink);
+}
+
+/* ═════ el cuarto: marco de tinta con filete de pergamino ═════ */
+body.club-mode .ht-room {
+  border-radius: 6px;
+  background: #1a1410;
+  border: 2px solid #120c07;
+  box-shadow: 0 0 0 3px #c9a874, 0 0 0 5px #120c07, 0 6px 0 5px rgba(0, 0, 0, 0.35), inset 0 0 34px rgba(0, 0, 0, 0.55);
+}
+body.club-mode .ht-room.is-edit {
+  box-shadow: 0 0 0 3px var(--rib-gold), 0 0 0 5px #120c07, 0 6px 0 5px rgba(0, 0, 0, 0.35);
+}
+body.club-mode .ht-room__loading {
+  color: #c4ab84;
+  font-family: var(--display);
+}
+
+/* ═════ chat ═════ */
+body.club-mode .ht-chat input {
+  padding-top: 9px;
+  padding-bottom: 9px;
+  font-weight: 500;
+}
+
+/* ═════ barra de abajo: tira de pergamino ═════ */
+body.club-mode .ht-dock {
+  margin: 0 2px;
+  padding: 1px;
+}
+body.club-mode .ht-dock__btn {
+  padding-top: 3px;
+  padding-bottom: 3px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ink-2);
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  box-shadow: none;
+}
+body.club-mode .ht-dock__btn:hover {
+  background: rgba(120, 70, 30, 0.12);
+  color: var(--ink);
+}
+body.club-mode .ht-dock__btn.is-on {
+  background: rgba(184, 64, 47, 0.14);
+  color: #8a2a1e;
+  box-shadow: inset 0 -3px 0 #b8402f;
+}
+
+/* ═════ hojas que suben (Cuartos, Tienda, Armario…) ═════ */
+body.club-mode .ui-scrim {
+  background: rgba(18, 12, 8, 0.6);
+  backdrop-filter: blur(2px);
+}
+body.club-mode .ui-sheet {
+  border-bottom-width: 0;
+  padding-top: 4px;
+  overflow: visible;
+}
+body.club-mode .ui-sheet__grip {
+  background: var(--ink-3);
+  margin-top: 6px;
+}
+
+/* Listón rojo para los títulos */
+body.club-mode .ui-sheet__title,
+body.club-mode .cas-panel__top b {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  padding: 5px 26px 7px;
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(0, 0, 0, 0.14)), var(--tx-grain), #b8402f;
+  background-blend-mode: normal, multiply, normal;
+  color: #fff1d6;
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  text-shadow: 0 2px 0 #5a160e;
+  box-shadow: inset 0 2px 0 rgba(255, 200, 180, 0.3), 0 3px 0 rgba(0, 0, 0, 0.35);
+}
+body.club-mode .ui-sheet__title {
+  align-self: center;
+  margin: 2px auto 14px;
+  font-size: 21px;
+}
+body.club-mode .ui-sheet__title::before,
+body.club-mode .ui-sheet__title::after,
+body.club-mode .cas-panel__top b::before,
+body.club-mode .cas-panel__top b::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  width: 16px;
+  height: calc(100% - 4px);
+  border: 2px solid var(--ink);
+  background: #7e2419;
+}
+body.club-mode .ui-sheet__title::before,
+body.club-mode .cas-panel__top b::before {
+  left: -18px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 45% 50%);
+}
+body.club-mode .ui-sheet__title::after,
+body.club-mode .cas-panel__top b::after {
+  right: -18px;
+  clip-path: polygon(0 0, 100% 0, 55% 50%, 100% 100%, 0 100%);
+}
+body.club-mode .ui-sheet__body {
+  color: var(--ink);
+}
+body.club-mode .ui-close-fab {
+  border: 2px solid var(--ink);
+  background: var(--tx-grain);
+  color: var(--ink);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.5);
+}
+
+/* Pestañas: separadores de papel */
+body.club-mode .ht-tabs,
+body.club-mode .fs-tabs,
+body.club-mode .tabs {
+  gap: 4px;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 0;
+}
+body.club-mode .ht-tabs button,
+body.club-mode .fs-tabs button,
+body.club-mode .tabs .tab {
+  margin-bottom: -2px;
+  border: 2px solid var(--ink);
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(180deg, rgba(110, 70, 30, 0.22), rgba(110, 70, 30, 0.3)), var(--tx-grain);
+  color: var(--ink-2);
+  font-family: var(--display);
+  font-weight: 400;
+  box-shadow: none;
+}
+body.club-mode .ht-tabs button.is-on,
+body.club-mode .fs-tabs button.is-on,
+body.club-mode .tabs .tab.is-on {
+  background: linear-gradient(180deg, rgba(255, 250, 230, 0.35), transparent), var(--tx-grain);
+  color: var(--ink);
+  padding-bottom: calc(0.5em + 2px);
+}
+body.club-mode .ht-tabs button.has-item:not(.is-on) {
+  box-shadow: inset 0 0 0 2px var(--rib-gold);
+}
+
+/* ═════ casillas ═════ */
+body.club-mode .ht-item canvas,
+body.club-mode .ht-item img,
+body.club-mode .ht-thumb,
+body.club-mode .ht-wardrobe__preview canvas,
+body.club-mode .ht-card canvas,
+body.club-mode .fm-thumb {
+  border: 1.5px solid rgba(58, 36, 20, 0.55);
+  border-radius: 3px;
+  background: radial-gradient(circle at 50% 42%, rgba(255, 248, 225, 0.55), rgba(140, 95, 45, 0.18)), var(--tx-grain);
+  box-shadow: inset 0 0 12px rgba(110, 65, 25, 0.3);
+}
+body.club-mode .ht-item b,
+body.club-mode .fs-item b,
+body.club-mode .mn-item b {
+  color: var(--ink);
+}
+body.club-mode .ht-item__price {
+  color: #8a5410;
+  font-family: var(--display);
+  font-weight: 400;
+}
+body.club-mode .ht-item__have,
+body.club-mode .fs-item small,
+body.club-mode .mn-item small,
+body.club-mode .bd-item small,
+body.club-mode .bd-ctx button small,
+body.club-mode .bd-help,
+body.club-mode .bd-ctx button,
+body.club-mode .ht-empty,
+body.club-mode .cas-help,
+body.club-mode .cas-meta,
+body.club-mode .cas-bal {
+  color: var(--ink-2);
+}
+body.club-mode .ht-label,
+body.club-mode .mn-h {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  color: #8a2e1e;
+}
+body.club-mode .ht-edit > span,
+body.club-mode .bd-status,
+body.club-mode .bd-empty,
+body.club-mode .bd-help b,
+body.club-mode .bd-ctx > b,
+body.club-mode .mn-check,
+body.club-mode .mn-equip label {
+  color: #8a2e1e;
+}
+
+/* ═════ paneles de juego (mina, granja, pesca, casino) ═════ */
+body.club-mode .cas-panel {
+  overflow: visible;
+}
+body.club-mode .cas-panel__top {
+  margin: 2px 4px 0;
+  padding: 6px 8px 6px 22px;
+  background: none;
+  color: var(--ink);
+  border-bottom: 2px dashed rgba(58, 36, 20, 0.35);
+}
+body.club-mode .cas-panel__top > div {
+  align-items: flex-start;
+  gap: 4px;
+}
+body.club-mode .cas-panel__top b {
+  font-size: 18px;
+}
+body.club-mode .cas-panel__top small {
+  color: var(--ink-2);
+  font-weight: 700;
+}
+body.club-mode .cas-panel__body {
+  color: var(--ink);
+}
+body.club-mode .cas-x {
+  width: 34px;
+  height: 34px;
+  color: #8a2e1e;
+  font-weight: 900;
+}
+body.club-mode .cas-closed {
+  border: 2px dashed rgba(58, 36, 20, 0.5);
+  border-radius: 4px;
+  background: rgba(217, 162, 58, 0.22);
+  color: var(--ink);
+}
+
+/* ═════ HUD de la mina: pergamino gastado ═════ */
+body.club-mode .mn-hud {
+  border: 4px solid transparent;
+  border-image: var(--tx-slot) 24 / 12px round;
+  border-radius: 0;
+  background: var(--stain-slot2), var(--tx-grain) 0 0 / 256px 256px, var(--paper-fill);
+  background-clip: padding-box;
+  color: var(--ink);
+  box-shadow: none;
+  filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.5));
+}
+body.club-mode .mn-hud__title b {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+body.club-mode .mn-hud__title small {
+  color: var(--ink-2);
+}
+body.club-mode .mn-hp__bar {
+  height: 12px;
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  background: #3a2414;
+  box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.5);
+}
+body.club-mode .mn-hp__bar i {
+  border-radius: 0;
+  background: linear-gradient(180deg, #f08a72 0 30%, #c8413a 30% 75%, #9a2c24 75%);
+}
+body.club-mode .mn-hp__bar i.is-low {
+  background: linear-gradient(180deg, #ffd08a 0 30%, #d88a2a 30% 75%, #a8601a 75%);
+}
+body.club-mode .mn-hp b {
+  font-family: var(--display);
+  font-weight: 400;
+  color: var(--ink);
+}
+body.club-mode .mn-act.is-atk {
+  border: 2.5px solid var(--ink);
+  border-image: none;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.25), transparent 50%), var(--tx-grain), #b8402f;
+  background-blend-mode: normal, multiply, normal;
+  box-shadow: inset 0 0 0 3px rgba(255, 210, 190, 0.2);
+  filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.55));
+}
+body.club-mode .mn-prog {
+  border: 2px solid var(--ink);
+  background: #3a2414;
+}
+body.club-mode .mn-prog i {
+  background: linear-gradient(180deg, #a4d672 0 35%, #5c8a3c 35%);
+}
+
+/* ═════ granja: herramientas ═════ */
+body.club-mode .fm-tools button {
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ink-2);
+  font-family: var(--display);
+  font-weight: 400;
+  box-shadow: none;
+}
+body.club-mode .fm-tools button.is-on {
+  background: rgba(184, 64, 47, 0.14);
+  color: #8a2a1e;
+  box-shadow: inset 0 -3px 0 #b8402f;
+}
+
+/* ═════ construir ═════ */
+body.club-mode .bd-cats button,
+body.club-mode .bd-search {
+  border: 2px solid var(--ink);
+  border-image: none;
+}
+body.club-mode .bd-cats button.is-on {
+  background: linear-gradient(180deg, #edc566, var(--rib-gold));
+  color: var(--ink);
+}
+body.club-mode .bd kbd,
+body.club-mode .bd-ctx kbd {
+  border: 1.5px solid var(--ink);
+  border-bottom-width: 3px;
+  border-radius: 3px;
+  background: var(--tx-grain);
+  color: var(--ink);
+}
+body.club-mode .bd-ctx button:hover:not(:disabled),
+body.club-mode .ht-gestures button:hover {
+  background: rgba(217, 162, 58, 0.3);
+}
+
+/* ═════ avisos flotantes ═════ */
+body.club-mode .ht-note,
+body.club-mode .ht-reconnect {
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  background: var(--tx-grain);
+  color: var(--ink);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.5);
+}
+body.club-mode .ht-log__head {
+  background: rgba(110, 70, 30, 0.22);
+  color: var(--ink);
+  border-bottom: 2px solid var(--ink);
+}
+
+/* Lo elegido: papelito dorado con contorno rojo */
+body.club-mode .ht-wear__opt.is-on,
+body.club-mode .fm-groups button.is-on,
+body.club-mode .fm-pick button.is-on,
+body.club-mode .fm-plots button.is-on,
+body.club-mode .bd-item.is-on,
+body.club-mode .mn-item.is-on {
+  outline: 2.5px solid #b8402f;
+  outline-offset: -1px;
+  filter: drop-shadow(0 3px 0 rgba(42, 24, 12, 0.55)) sepia(0.35) saturate(1.8) hue-rotate(-8deg) brightness(1.04);
+}
+body.club-mode .mn-floor.is-hielo {
+  filter: drop-shadow(0 3px 0 rgba(42, 24, 12, 0.55)) hue-rotate(170deg) saturate(0.7) brightness(1.05);
+}
+body.club-mode .mn-floor.is-lava {
+  filter: drop-shadow(0 3px 0 rgba(42, 24, 12, 0.55)) hue-rotate(-25deg) saturate(2.2);
+}
+
+/* Las casillas vecinas no llevan las manchas en el mismo lugar */
+body.club-mode .ht-item:nth-child(even),
+body.club-mode .fs-item:nth-child(even),
+body.club-mode .mn-item:nth-child(even),
+body.club-mode .bd-item:nth-child(even),
+body.club-mode .ht-roomrow:nth-child(even),
+body.club-mode .fs-dexcell:nth-child(even),
+body.club-mode .fs-bagrow:nth-child(even),
+body.club-mode .ht-wear__opt:nth-child(even),
+body.club-mode .cas-btn:nth-child(even):not(.is-main):not(:disabled),
+body.club-mode .cas-quick button:nth-child(even):not(.is-main):not(:disabled),
+body.club-mode .fm-quick button:nth-child(even):not(.is-main):not(:disabled) {
+  background-image: var(--stain-slot2), var(--tx-grain);
+}
+
+/* ═════ botones apagados: que se lean siempre ═════
+   Nada de gris sobre gris: papel hundido con borde punteado y letra oscura. */
+body.club-mode .btn:disabled,
+body.club-mode .cas-btn:disabled,
+body.club-mode .ht-primary:disabled,
+body.club-mode .ht-chat button:disabled,
+body.club-mode .ht-edit button:disabled,
+body.club-mode .ht-item button:disabled,
+body.club-mode .fm-quick button:disabled,
+body.club-mode .cas-quick button:disabled,
+body.club-mode .ht-card__acts button:disabled,
+body.club-mode .mn-floor:disabled,
+body.club-mode .fm-pick button:disabled,
+body.club-mode .fm-qty button:disabled {
+  border: 2px dashed rgba(58, 36, 20, 0.6) !important;
+  border-image: none !important;
+  border-radius: 5px !important;
+  background: linear-gradient(rgba(110, 70, 30, 0.2), rgba(110, 70, 30, 0.2)), var(--tx-grain) !important;
+  color: #4e3420 !important;
+  text-shadow: none !important;
+  box-shadow: inset 0 2px 3px rgba(70, 40, 15, 0.25) !important;
+  opacity: 1 !important;
+  filter: none !important;
+  transform: none !important;
+  cursor: not-allowed;
+}
+
+/* ═════ textos que quedaban claros sobre el papel ═════ */
+body.club-mode .fs-bagrow small,
+body.club-mode .fs-dexcell small,
+body.club-mode .fm-own,
+body.club-mode .fm-plots button small,
+body.club-mode .fm-xp small {
+  color: var(--ink-2);
+}
+body.club-mode .fs-max {
+  color: #2e6424;
+  font-weight: 800;
+}
+body.club-mode .fs-item small.fs-next {
+  color: #245a74;
+}
+body.club-mode .fs-stars,
+body.club-mode .fs-stars.q3 {
+  color: #8a5a00;
+  text-shadow: 0 1px 0 rgba(255, 240, 200, 0.6);
+}
+body.club-mode .fm-hearts,
+body.club-mode .fm-short {
+  color: #a82a36;
+}
+body.club-mode .ht-wallet__pending,
+body.club-mode .ht-item__pend,
+body.club-mode .ht-pending__row b {
+  color: #6e4800;
+}
+/* Elegidos de la granja: ahora son papel, la letra va oscura */
+body.club-mode .fm-groups button.is-on,
+body.club-mode .fm-pick button.is-on,
+body.club-mode .fm-plots button.is-on,
+body.club-mode .fm-qty button.is-on,
+body.club-mode .fm-tools button.is-on {
+  color: var(--ink);
+}
+body.club-mode .fm-qty {
+  background: none;
+  box-shadow: none;
+}
+
+/* Sin sombra de texto en el club: la sombra también se le pega a los íconos
+   en pixel art (les deja una copia oscura corrida). */
+body.club-mode .club *,
+body.club-mode .ui-layer * {
+  text-shadow: none !important;
+}
+
+/* ═════ ventanas de los menús: centradas en la pantalla (no pegadas abajo) ═════ */
+body.club-mode .ui-sheet {
+  top: 50%;
+  bottom: auto;
+  left: 50%;
+  right: auto;
+  width: min(620px, 94vw);
+  max-height: 88dvh;
+  margin: 0;
+  padding-bottom: 14px;
+  border-bottom-width: 8px;
+  transform: translate(-50%, -50%);
+  animation: club-sheet-in 0.22s cubic-bezier(0.2, 1, 0.3, 1);
+}
+body.club-mode .ui-sheet:has(.ht-shop),
+body.club-mode .ui-sheet:has(.ht-settings) {
+  width: min(1180px, 96vw);
+  max-width: none;
+}
+body.club-mode .ui-sheet:has(.wd) {
+  width: min(1020px, 96vw);
+  max-width: none;
+}
+body.club-mode .ui-sheet__grip {
+  display: none;
+}
+@keyframes club-sheet-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -46%) scale(0.97);
+  }
+}
+
+/* ═════ mina: atributos y forja ═════ */
+body.club-mode .mn-char__sum span,
+body.club-mode .mn-stat {
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: var(--tx-grain), #f3e6c8;
+  background-blend-mode: multiply, normal;
+}
+body.club-mode .mn-char__sum b,
+body.club-mode .mn-stat__n b {
+  font-family: var(--display);
+  font-weight: 400;
+  color: var(--ink);
+}
+body.club-mode .mn-stat__bar {
+  border: 2px solid var(--ink);
+  height: 8px;
+  background: #3a2414;
+}
+body.club-mode .mn-stat__bar i {
+  background: linear-gradient(180deg, #f6c95a 0 35%, #c8862a 35%);
+}
+body.club-mode .mn-stat__up {
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: linear-gradient(180deg, #8cc45a 0 40%, #5c8a3c 40%);
+  font-family: var(--display);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.45);
+}
+body.club-mode .mn-plus,
+body.club-mode .mn-pts,
+body.club-mode .mn-act__badge {
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  font-family: var(--display);
+  font-weight: 400;
+}
+
+/* ═════ karaoke ═════ */
+body.club-mode .ky-bar {
+  border: 4px solid transparent;
+  border-image: var(--tx-slot) 24 / 12px round;
+  border-radius: 0;
+  background: var(--stain-slot2), var(--tx-grain) 0 0 / 256px 256px, var(--paper-fill);
+  background-clip: padding-box;
+  color: var(--ink);
+  filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.5));
+}
+body.club-mode .ky-bar__now b {
+  font-family: var(--display);
+  font-weight: 400;
+  color: var(--ink);
+}
+body.club-mode .ky-bar__now small {
+  color: var(--ink-2);
+}
+body.club-mode .ky-btn {
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: linear-gradient(180deg, #8a7a9a 0 40%, #5a4a6a 40%);
+  font-family: var(--display);
+  font-weight: 400;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.45);
+}
+body.club-mode .ky-btn.is-main {
+  background: linear-gradient(180deg, #a08ae8 0 40%, #6a54c4 40%);
+}
+body.club-mode .ky-btn.is-on {
+  background: linear-gradient(180deg, #8cc45a 0 40%, #5c8a3c 40%);
+}
+body.club-mode .ky-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
+}
+body.club-mode .ky-song,
+body.club-mode .ky-peers li {
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: var(--tx-grain), #f3e6c8;
+  background-blend-mode: multiply, normal;
+}
+body.club-mode .ky-song b,
+body.club-mode .ky-peers b {
+  font-family: var(--display);
+  font-weight: 400;
+  color: var(--ink);
+}
+body.club-mode .ky-song img {
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+}
+body.club-mode .ky-input {
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: #fff8e8;
+}
+body.club-mode .ky-chip {
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: #f3e6c8;
+  color: var(--ink);
+}
+body.club-mode .ky-screen.is-big {
+  border: 4px solid var(--ink);
+}
+body.club-mode .ky-vrow {
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: var(--tx-grain), #f3e6c8;
+  background-blend-mode: multiply, normal;
+}
+body.club-mode .ky-vrow__main b {
+  font-family: var(--display);
+  font-weight: 400;
+  color: var(--ink);
+}
+body.club-mode .ky-vrow__mute {
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: #e8dcc0;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+}
+body.club-mode .ky-vrow__mute.is-off {
+  background: #e8a89a;
+}
+body.club-mode .ky-vrow__lvl {
+  height: 4px;
+  background: #5c8a3c;
+}
+body.club-mode .ky-mic__meter,
+body.club-mode .ky-field,
+body.club-mode .ky-tog {
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: var(--tx-grain), #f3e6c8;
+  background-blend-mode: multiply, normal;
+  color: var(--ink);
+}
+body.club-mode .ky-field b,
+body.club-mode .ky-tog__txt b {
+  font-family: var(--display);
+  font-weight: 400;
+  color: var(--ink);
+}
+body.club-mode .ky-mic__bar {
+  border: 2px solid var(--ink);
+  background: #3a2414;
+}
+body.club-mode .ky-tog__sw {
+  border: 2px solid var(--ink);
+  background: #8a7a68;
+}
+body.club-mode .ky-tog__sw::after {
+  top: 2px;
+  left: 2px;
+  border: 1px solid var(--ink);
+  background: #f3e6c8;
+}
+body.club-mode .ky-tog.is-on .ky-tog__sw {
+  background: #5c8a3c;
+}
+body.club-mode .ky-tog.is-on .ky-tog__sw::after {
+  left: 18px;
+}
+body.club-mode .ky-field select {
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: #fff8e8;
+}
+
+/* ═════ historial del chat ═════ */
+body.club-mode .ht-log {
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: var(--tx-grain), #f3e6c8;
+  background-blend-mode: multiply, normal;
+  color: var(--ink);
+}
+body.club-mode .ht-log__list p {
+  color: var(--ink);
+}
+body.club-mode .ht-log__list p b {
+  color: #8a2e1e;
+}
+body.club-mode .ht-log__list p.is-sys {
+  color: var(--ink-2);
+}
+body.club-mode .ht-log__time {
+  color: var(--ink-3);
+}
+
+/* ═════ moderación ═════ */
+body.club-mode .md-card,
+body.club-mode .md-row,
+body.club-mode .md-list li {
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: var(--tx-grain), #f3e6c8;
+  background-blend-mode: multiply, normal;
+  color: var(--ink);
+}
+body.club-mode .md-card__t,
+body.club-mode .md-row b,
+body.club-mode .md-list b {
+  font-family: var(--display);
+  font-weight: 400;
+  color: var(--ink);
+}
+body.club-mode .md-times button {
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  background: #e8dcc0;
+  color: var(--ink);
+}
+body.club-mode .md-times button.is-on {
+  background: #6a54c4;
+  color: #fff;
+}
+body.club-mode .cas-btn.is-danger {
+  color: #a01e12;
+  font-weight: 700;
+}
+body.club-mode .md-announce {
+  border: 3px solid var(--ink);
+  border-radius: 4px;
+  background: var(--tx-grain), #f3e6c8;
+  background-blend-mode: multiply, normal;
+  color: var(--ink);
+}
+body.club-mode .md-announce b {
+  font-family: var(--display);
+  font-weight: 400;
+}
+body.club-mode .vc-dock {
+  border: 4px solid transparent;
+  border-image: var(--tx-slot) 24 / 12px round;
+  border-radius: 0;
+  background: var(--stain-slot2), var(--tx-grain) 0 0 / 256px 256px, var(--paper-fill);
+  background-clip: padding-box;
+  filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.5));
+}
+
+/* Jefe de piso: la barra en el pergamino del club */
+body.club-mode .mn-boss {
+  border: 4px solid transparent;
+  border-image: var(--tx-slot) 24 / 12px round;
+  background: var(--stain-slot2), var(--tx-grain) 0 0 / 256px 256px, var(--paper-fill);
+  background-clip: padding-box;
+  color: var(--ink);
+  box-shadow: none;
+  filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.5));
+}
+body.club-mode .mn-boss__head b {
+  color: var(--ink);
+}
+body.club-mode .mn-boss__head small,
+body.club-mode .mn-boss__num {
+  color: var(--ink-2);
+  opacity: 1;
+}
+body.club-mode .mn-boss__bar {
+  border-color: var(--ink);
+  background: #3a2414;
+}
+body.club-mode .mn-banner small {
+  border-color: var(--ink);
+  background: var(--paper-fill);
+  color: var(--ink);
+}
+
+/* Clases en el pergamino del club */
+body.club-mode .kl-head,
+body.club-mode .kl-node,
+body.club-mode .kl-class,
+body.club-mode .kl-spec,
+body.club-mode .kl-bar__s {
+  background: var(--paper-fill);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+body.club-mode .kl-node.is-on,
+body.club-mode .kl-class.is-on,
+body.club-mode .kl-spec.is-on {
+  background: #f6e6b8;
+}
+body.club-mode .kl-node__i {
+  background: #f6ecd4;
+  border-color: var(--ink);
+}
