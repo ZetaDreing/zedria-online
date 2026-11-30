@@ -10,3 +10,7 @@ admin/dist/
 admin/src-tauri/target/
 admin/src-tauri/gen/
 .zo-*.tgz
+
+# traspaso
+.traspaso-estado.txt
+server/wrangler.esperando.jsonc

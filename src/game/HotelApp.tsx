@@ -30,7 +30,7 @@ import type { ClubRules, ModView, StaffRole } from "@/hotel/moderation";
 import { KARAOKE_ROOM } from "@/hotel/karaoke";
 import { ArcadePanel, arcadeEmit } from "./arcade/Arcade";
 import { MINE_STEP_MS, WILD, isMine, isMineFloor } from "@/hotel/mining";
-import { MONTES, PLAZA, WORLD_LINKS, POIS, POI_BY_ID, POI_KIND, TOWN_ZONES, VALLE, WORLD, WORLD_BY_ID, poisOf, streetOf, worldZoneOf, type Poi } from "@/hotel/world";
+import { initWorld, MONTES, PLAZA, WORLD_LINKS, POIS, POI_BY_ID, POI_KIND, TOWN_ZONES, VALLE, WORLD, WORLD_BY_ID, poisOf, streetOf, worldZoneOf, type Poi } from "@/hotel/world";
 import { fogReveal, fogRevealAll, fogSeen } from "./fog";
 import { CROP_BY_ID, FIXED_ESSENTIAL, FIXED_UID, REACH, buildWhy, farmId, ghPlantable, greenhouseId, isFarm, isGreenhouse, msToNextDay, plotAt, type FertId } from "@/hotel/farming";
 import { BuildBar } from "./Build";
@@ -41,6 +41,9 @@ import "./club-paper.css";
 import "./club-theme.css";
 import "./club-emoji.css";
 import "./hud.css";
+
+// Zonas del mundo (piedras de viaje, lugares, caminos del mapa)
+initWorld();
 
 type Status = "connecting" | "online" | "closed" | "denied" | "banned";
 

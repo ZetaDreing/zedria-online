@@ -1758,16 +1758,23 @@ export const WORLD_ROOMS: Record<string, () => Room> = {
   [CUEVA_COSTA]: cuevaCosta,
   [THARN]: tharn,
 };
-// Para que STONE_SPAWN quede listo aunque nadie haya entrado (y de paso, qué zona da a cuál)
 /** Caminos entre zonas del mapa (pares; para dibujar el mapa del mundo) */
 export const WORLD_LINKS: Array<[string, string]> = [];
-for (const [id, f] of Object.entries(WORLD_ROOMS)) {
-  const r = f();
-  if (!WORLD_BY_ID[id]) continue;
-  for (const e of r.exits ?? []) {
-    const to = worldZoneOf(e.to);
-    if (e.kind !== "edge" || !WORLD_BY_ID[to] || to === id) continue;
-    if (!WORLD_LINKS.some(([a, b]) => (a === id && b === to) || (a === to && b === id))) WORLD_LINKS.push([id, to]);
+let worldReady = false;
+/** Arma una vez todas las zonas para que STONE_SPAWN, POIS y WORLD_LINKS queden
+ *  listos aunque nadie haya entrado. NO se hace al importar: en el servidor de
+ *  Cloudflare eso cuenta como arranque del Worker (límite de CPU). */
+export function initWorld(): void {
+  if (worldReady) return;
+  worldReady = true;
+  for (const [id, f] of Object.entries(WORLD_ROOMS)) {
+    const r = f();
+    if (!WORLD_BY_ID[id]) continue;
+    for (const e of r.exits ?? []) {
+      const to = worldZoneOf(e.to);
+      if (e.kind !== "edge" || !WORLD_BY_ID[to] || to === id) continue;
+      if (!WORLD_LINKS.some(([a, b]) => (a === id && b === to) || (a === to && b === id))) WORLD_LINKS.push([id, to]);
+    }
   }
+  street(1, [], false);
 }
-street(1, [], false);

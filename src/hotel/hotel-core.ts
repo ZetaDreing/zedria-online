@@ -44,7 +44,7 @@ import { WorldBoss } from "./world-boss";
 import { notFoundHtml, profileHtml, rankingHtml } from "./public-page";
 import { CLASS_BY_ID } from "./classes";
 import { QUEST_BY_ID, WEEK_BONUS, WEEK_BY_ID, dailyQuests, questDay, questGoal, questPay, questText, questWeek, streakBonus, weeklyQuests, type QuestEvent, type QuestState, type StreakState, type WeekState } from "./quests";
-import { POIS, POI_BY_ID, TOWN_ZONES, poisOf, WB_ARENAS, BARRIO, LOTS_PER_STREET, PLAZA, STONE_SPAWN, VALLE, WORLD_BY_ID, isWorldZone, lotSpot, spawnOf, street, streetId, streetOf, worldZoneOf, type Resident } from "./world";
+import { initWorld, POIS, POI_BY_ID, TOWN_ZONES, poisOf, WB_ARENAS, BARRIO, LOTS_PER_STREET, PLAZA, STONE_SPAWN, VALLE, WORLD_BY_ID, isWorldZone, lotSpot, spawnOf, street, streetId, streetOf, worldZoneOf, type Resident } from "./world";
 import { FISH_DEFAULTS, FishingDesk, cleanFishConfig, type FishConfig, type FishConnState, type FishTop } from "./fishing-server";
 import { MUELLE_ROOM, type FishProfile } from "./fishing";
 import { FARM_DEFAULTS, FarmDesk, cleanFarmConfig, farmPlaced, type FarmConfig } from "./farm-server";
@@ -326,6 +326,7 @@ export class HotelCore {
   readonly lazyDirty = new Set<string>();
 
   constructor(private io: HotelIO) {
+    initWorld();
     this.bank = new Bank(io.store);
     // Misiones: lo que pasa en la mina, la pesca y la granja se «escucha» en los
     // mensajes que se mandan (así no hay que tocar cada juego)
